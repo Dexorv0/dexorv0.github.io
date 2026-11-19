@@ -1,0 +1,191 @@
+<svg width="1180" height="600" xmlns="http://www.w3.org/2000/svg" class="power" viewBox="0 0 1180 600" role="img" aria-label="Power wiring from the one battery"><style>
+/* Layout: same bench build sheet as the detector boards. Prose column, full-width scroll boxes for the power map, the port headers and one wiring card per device. */
+:root{
+  --bg:#f2f3ee; --paper:#fbfbf8; --ink:#1d2320; --muted:#5d665f; --line:#cfd3c9;
+  --accent:#a8541f; --accent-soft:#f3e1d3;
+  --vbat:#c0392b; --v5:#d9822b; --gndw:#1d2320; --sigw:#2f5f9e;
+  --g-drive:#2f5f9e; --g-fly:#7a4fb0; --g-servo:#16857a; --g-tape:#3f8a2e; --g-sonar:#8a5a2b; --g-bump:#b8407a; --g-det:#c06a10; --g-gnd:#6d756f; --g-ser:#c0392b; --g-avoid:#9aa19b; --g-spare:#b9bfb7;
+  --hl:#ff7a00;
+  --display:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 var(--body);margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding-block:28px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:40px}
+header{display:grid;gap:10px}
+.eyebrow{font:600 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+h1{font:700 clamp(30px,5vw,46px)/1.05 var(--display);margin:0;text-wrap:balance;letter-spacing:-.01em}
+h2{font:700 24px/1.15 var(--display);margin:0 0 12px;text-wrap:balance}
+h3{font:600 17px/1.3 var(--display);margin:0}
+p{margin:0;max-width:72ch}
+.lede{font-size:17px;color:var(--muted);max-width:72ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip-tag{font:500 12.5px/1 var(--mono);padding:7px 10px;border:1px solid var(--line);border-radius:999px;background:var(--paper)}
+section{display:grid;gap:14px;min-width:0}
+.verdict{background:var(--accent-soft);border-radius:10px;padding:18px 20px;display:grid;gap:10px}
+.verdict b{color:var(--accent)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;gap:8px;align-content:start;min-width:0}
+.card .k{font:600 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.card .v{font:600 16px/1.3 var(--display)}
+.card ul{margin:0;padding-left:18px;display:grid;gap:4px;font-size:14px}
+.scroll{overflow-x:auto;background:var(--paper);border:1px solid var(--line);border-radius:10px;min-width:0}
+.note{font-size:13.5px;color:var(--muted)}
+.warn{border-left:3px solid var(--vbat);padding:8px 12px;background:var(--paper);border-radius:0 8px 8px 0;max-width:80ch}
+code{font:13px var(--mono);background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+table{border-collapse:collapse;font-size:13.5px;width:100%}
+th,td{border-bottom:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+thead th{font:600 11px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--paper)}
+.mono{font-family:var(--mono);font-size:12.5px;white-space:nowrap}
+ol.steps{margin:0;padding-left:22px;display:grid;gap:10px;max-width:82ch}
+ol.steps li::marker{font:600 14px var(--mono);color:var(--accent)}
+.gchip{display:inline-block;font:600 11px/1 var(--mono);padding:4px 7px;border-radius:999px;color:var(--paper);white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:8px}
+.dcards{display:grid;gap:22px}
+.dcard{display:grid;gap:10px;min-width:0}
+.dcard ul{margin:0;padding-left:20px;display:grid;gap:5px;max-width:84ch;font-size:14.5px}
+.dhead{display:grid;gap:2px}
+/* group colours */
+.g-drive{--g:var(--g-drive)} .g-fly{--g:var(--g-fly)} .g-servo{--g:var(--g-servo)} .g-tape{--g:var(--g-tape)} .g-sonar{--g:var(--g-sonar)}
+.g-bump{--g:var(--g-bump)} .g-det{--g:var(--g-det)} .g-gnd{--g:var(--g-gnd)} .g-ser{--g:var(--g-ser)} .g-avoid{--g:var(--g-avoid)} .g-spare{--g:var(--g-spare)}
+.gchip{background:var(--g)}
+/* svg shared */
+svg text{fill:var(--ink)}
+.wire{fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.w-vbat{stroke:var(--vbat)} .w-v5{stroke:var(--v5)} .w-gnd{stroke:var(--gndw)} .w-sig{stroke:var(--sigw)} .w-mot{stroke:var(--g-fly)}
+.w-vbatf{fill:var(--vbat)} .w-v5f{fill:var(--v5)} .w-gndf{fill:var(--gndw)} .w-sigf{fill:var(--sigw)}
+/* power */
+.power{display:block;min-width:1100px;width:100%;height:auto}
+.pbox{fill:var(--bg);stroke:var(--line);stroke-width:1.4}
+.pbox.bat{stroke:var(--vbat);stroke-width:2}
+.pbox.dist{fill:var(--paper);stroke:var(--ink);stroke-width:1.6}
+.pbox.sw{stroke-dasharray:5 4}
+.half{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2}
+.pbtitle{font:600 13px var(--mono)}
+.pbline{font:12.5px var(--body);fill:var(--muted)}
+.pwl{font:600 11px var(--mono);fill:var(--muted)}
+/* ports */
+.ports{display:block;min-width:1300px;width:100%;height:auto}
+.ioboard{fill:var(--paper);stroke:var(--ink);stroke-width:1.6}
+.pbt{font:600 12px var(--mono);letter-spacing:.06em;fill:var(--muted)}
+.phead{font:700 15px var(--display)}
+.hdr{fill:var(--ink);opacity:.9}
+.pindot{fill:var(--g);stroke:var(--paper);stroke-width:1.5}
+.pnum{font:600 8.5px var(--mono);fill:var(--paper)}
+.pinbg{fill:color-mix(in srgb,var(--g) 14%,var(--paper));stroke:color-mix(in srgb,var(--g) 55%,transparent);stroke-width:1}
+.psig{font:600 11.5px var(--mono)}
+.pdest{font:10px var(--body);fill:var(--muted)}
+.g-gnd .pinbg{fill:transparent;stroke:transparent}
+.g-gnd .psig{fill:var(--muted);font-weight:400}
+.g-ser .psig{fill:var(--g-ser)}
+.g-spare .psig,.g-avoid .psig{fill:var(--muted);font-weight:400}
+/* cards */
+.card-svg{display:block;width:100%;max-width:none;height:auto;min-width:860px}
+.term{fill:var(--bg);stroke:var(--line);stroke-width:1.2}
+.tr{fill:var(--paper)}
+.tlab{font:600 11.5px var(--mono)}
+.tsub{font:10px var(--body);fill:var(--muted)}
+.tnote{font:11.5px var(--body);fill:var(--muted)}
+.wend{stroke:none}
+.ptab td:first-child{width:9em}
+[data-ref].hl .pinbg,tr.hl td{background:color-mix(in srgb,var(--hl) 22%,transparent)}
+[data-ref].hl .pinbg{stroke:var(--hl);stroke-width:2}
+
+svg{background:#fff}</style>
+<rect x="20" y="230" width="190" height="110" rx="8" class="pbox bat"/>
+<text x="32" y="252" class="pbtitle" text-anchor="start">Battery (the only one)</text>
+<text x="32" y="272" class="pbline" text-anchor="start">3-cell LiFePO4, XT60</text>
+<text x="32" y="288" class="pbline" text-anchor="start">9.9 V fresh, 7.5 V empty</text>
+<text x="32" y="304" class="pbline" text-anchor="start">10 V max (spec p8)</text>
+<rect x="290" y="150" width="270" height="280" rx="8" class="pbox dist"/>
+<text x="302" y="172" class="pbtitle" text-anchor="start">Power distribution board</text>
+<text x="302" y="192" class="pbline" text-anchor="start">bottom board of the Uno32 stack</text>
+<text x="302" y="208" class="pbline" text-anchor="start">J1 pin 1 = +, pin 2 = GND</text>
+<text x="302" y="224" class="pbline" text-anchor="start">reverse-polarity FET</text>
+<text x="302" y="240" class="pbline" text-anchor="start"></text>
+<text x="302" y="256" class="pbline" text-anchor="start"></text>
+<text x="302" y="272" class="pbline" text-anchor="start"></text>
+<text x="302" y="288" class="pbline" text-anchor="start"></text>
+<text x="302" y="304" class="pbline" text-anchor="start"></text>
+<text x="302" y="320" class="pbline" text-anchor="start"></text>
+<text x="302" y="336" class="pbline" text-anchor="start"></text>
+<text x="302" y="352" class="pbline" text-anchor="start"></text>
+<text x="302" y="368" class="pbline" text-anchor="start"></text>
+<text x="302" y="384" class="pbline" text-anchor="start"></text>
+<text x="302" y="400" class="pbline" text-anchor="start">also feeds the I/O board&#x27;s 5 V regulator</text>
+<rect x="306" y="250" width="238" height="44" rx="6" class="half ha"/>
+<text x="318" y="270" class="pbtitle" text-anchor="start">Half A  ·  3 A fast-blow fuse</text>
+<text x="318" y="286" class="pbline" text-anchor="start">drive + sensors</text>
+<rect x="306" y="304" width="238" height="44" rx="6" class="half hb"/>
+<text x="318" y="324" class="pbtitle" text-anchor="start">Half B  ·  3 A fast-blow fuse</text>
+<text x="318" y="340" class="pbline" text-anchor="start">flywheel + servos + course beacon</text>
+<path d="M210,270 L290,270" class="wire w-vbat"/>
+<path d="M210,300 L290,300" class="wire w-gnd"/>
+<text x="222" y="262" class="pwl" text-anchor="start">XT60 +</text>
+<text x="222" y="318" class="pwl" text-anchor="start">XT60 -</text>
+<rect x="290" y="30" width="270" height="92" rx="8" class="pbox sw"/>
+<text x="302" y="52" class="pbtitle" text-anchor="start">Remote power switch</text>
+<text x="302" y="72" class="pbline" text-anchor="start">kit rocker (back-left panel)</text>
+<text x="302" y="88" class="pbline" text-anchor="start">JP1: centre pin + one outer pin</text>
+<text x="302" y="104" class="pbline" text-anchor="start">required for min-spec (spec p7)</text>
+<path d="M425,122 L425,150" class="wire w-sig"/>
+<rect x="650" y="20" width="300" height="50" rx="8" class="pbox la"/>
+<text x="662" y="42" class="pbtitle" text-anchor="start">L298N #1  →  2 × GA37RG</text>
+<text x="662" y="62" class="pbline" text-anchor="start">POWER +12V / GND</text>
+<path d="M544,268 L600,268 L600,42 L650,42" class="wire w-vbat"/>
+<path d="M544,282 L588,282 L588,56 L650,56" class="wire w-gnd"/>
+<rect x="650" y="82" width="300" height="50" rx="8" class="pbox la"/>
+<text x="662" y="104" class="pbtitle" text-anchor="start">Logic 5 V LM7805</text>
+<text x="662" y="124" class="pbline" text-anchor="start">→ 4 tape boards, SR-04, bump pull-ups</text>
+<path d="M544,268 L600,268 L600,104 L650,104" class="wire w-vbat"/>
+<path d="M544,282 L588,282 L588,118 L650,118" class="wire w-gnd"/>
+<rect x="650" y="144" width="300" height="50" rx="8" class="pbox la"/>
+<text x="662" y="166" class="pbtitle" text-anchor="start">Beacon detector TB</text>
+<text x="662" y="186" class="pbline" text-anchor="start">own regulator</text>
+<path d="M544,268 L600,268 L600,166 L650,166" class="wire w-vbat"/>
+<path d="M544,282 L588,282 L588,180 L650,180" class="wire w-gnd"/>
+<rect x="650" y="206" width="300" height="50" rx="8" class="pbox la"/>
+<text x="662" y="228" class="pbtitle" text-anchor="start">Track wire board TB1</text>
+<text x="662" y="248" class="pbline" text-anchor="start">LP2950-33</text>
+<path d="M544,268 L600,268 L600,228 L650,228" class="wire w-vbat"/>
+<path d="M544,282 L588,282 L588,242 L650,242" class="wire w-gnd"/>
+<rect x="650" y="268" width="300" height="50" rx="8" class="pbox la"/>
+<text x="662" y="290" class="pbtitle" text-anchor="start">Banner board TB1</text>
+<text x="662" y="310" class="pbline" text-anchor="start">LP2950-33</text>
+<path d="M544,268 L600,268 L600,290 L650,290" class="wire w-vbat"/>
+<path d="M544,282 L588,282 L588,304 L650,304" class="wire w-gnd"/>
+<rect x="650" y="350" width="300" height="50" rx="8" class="pbox lb"/>
+<text x="662" y="372" class="pbtitle" text-anchor="start">L298N #2  →  Skycraft 2616</text>
+<text x="662" y="392" class="pbline" text-anchor="start">PWM duty ≤ 0.81</text>
+<path d="M544,322 L624,322 L624,372 L650,372" class="wire w-vbat"/>
+<path d="M544,336 L612,336 L612,386 L650,386" class="wire w-gnd"/>
+<rect x="650" y="412" width="300" height="50" rx="8" class="pbox lb"/>
+<text x="662" y="434" class="pbtitle" text-anchor="start">Servo 5 V LM7805 + heatsink</text>
+<text x="662" y="454" class="pbline" text-anchor="start">→ 4 × MG90S V+</text>
+<path d="M544,322 L624,322 L624,434 L650,434" class="wire w-vbat"/>
+<path d="M544,336 L612,336 L612,448 L650,448" class="wire w-gnd"/>
+<rect x="650" y="474" width="300" height="50" rx="8" class="pbox lb"/>
+<text x="662" y="496" class="pbtitle" text-anchor="start">Course beacon</text>
+<text x="662" y="516" class="pbline" text-anchor="start">Molex .156, 2 pin</text>
+<path d="M544,322 L624,322 L624,496 L650,496" class="wire w-vbat"/>
+<path d="M544,336 L612,336 L612,510 L650,510" class="wire w-gnd"/>
+<text x="980" y="60" class="pbline" text-anchor="start">Every ground returns to</text>
+<text x="980" y="78" class="pbline" text-anchor="start">the distribution board:</text>
+<text x="980" y="96" class="pbline" text-anchor="start">one star point.</text>
+<text x="980" y="114" class="pbline" text-anchor="start"></text>
+<text x="980" y="132" class="pbline" text-anchor="start">Signals use the GND pins</text>
+<text x="980" y="150" class="pbline" text-anchor="start">of their own port.</text>
+<text x="980" y="168" class="pbline" text-anchor="start"></text>
+<text x="980" y="186" class="pbline" text-anchor="start">Check with a meter:</text>
+<text x="980" y="204" class="pbline" text-anchor="start">do half A and B turn off</text>
+<text x="980" y="222" class="pbline" text-anchor="start">with the remote switch?</text>
+<path d="M980,470 L1020,470" class="wire w-vbat"/>
+<text x="1030" y="474" class="pbline" text-anchor="start">VBAT  red</text>
+<path d="M980,494 L1020,494" class="wire w-gnd"/>
+<text x="1030" y="498" class="pbline" text-anchor="start">GND  black</text>
+<path d="M980,518 L1020,518" class="wire w-sig"/>
+<text x="1030" y="522" class="pbline" text-anchor="start">switch / signal</text>
+</svg>

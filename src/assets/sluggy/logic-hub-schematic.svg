@@ -1,0 +1,246 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 320" width="1260" height="320" class="schem" role="img" aria-label="Logic 5 V hub schematic"><style>
+/* Layout: a bench build sheet. Narrow reading column for prose, full-width scroll boxes for the schematic, board and hole map. */
+:root{
+  --bg:#f2f3ee; --paper:#fbfbf8; --ink:#1d2320; --muted:#5d665f; --line:#cfd3c9;
+  --accent:#a8541f; --accent-soft:#f3e1d3;
+  --pcb:#e3d6b5; --pcbhole:#7c6a45; --strip:#d6c69c; --chip:#2b2f2c; --chiptxt:#f2f3ee;
+  --r3v3:#c0392b; --rgnd:#2f5f9e; --rvref:#c7860c;
+  --kres:#c9a46a; --kcap:#4f8fa6; --kecap:#3b4f86; --kdio:#444; --kled:#c0392b; --kwire:#2e8b57; --kmisc:#7a6aa8;
+  --hl:#ff7a00;
+  --display:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 var(--body);margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding-block:28px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:40px}
+header{display:grid;gap:10px}
+.eyebrow{font:600 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+h1{font:700 clamp(30px,5vw,46px)/1.05 var(--display);margin:0;text-wrap:balance;letter-spacing:-.01em}
+h2{font:700 24px/1.15 var(--display);margin:0 0 12px;text-wrap:balance}
+h3{font:600 15px/1.3 var(--body);margin:0}
+p{margin:0;max-width:68ch}
+.lede{font-size:17px;color:var(--muted);max-width:70ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip-tag{font:500 12.5px/1 var(--mono);padding:7px 10px;border:1px solid var(--line);border-radius:999px;background:var(--paper)}
+section{display:grid;gap:14px;min-width:0}
+.verdict{background:var(--accent-soft);border-radius:10px;padding:18px 20px;display:grid;gap:8px}
+.verdict b{color:var(--accent)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;gap:6px;min-width:0}
+.card .k{font:600 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.card .v{font:600 15px/1.3 var(--mono)}
+.scroll{overflow-x:auto;background:var(--paper);border:1px solid var(--line);border-radius:10px;min-width:0}
+.schem{display:block;min-width:1040px;width:100%;height:auto}
+.boardwrap{display:grid;grid-template-columns:minmax(0,auto) minmax(260px,1fr);gap:20px;align-items:start}
+@media (max-width:900px){.boardwrap{grid-template-columns:1fr}}
+.board{display:block;width:560px;max-width:none;height:auto}
+.legend{display:grid;gap:10px;font-size:14px}
+.legend ul{margin:0;padding-left:18px;display:grid;gap:6px}
+.sw3{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
+table{border-collapse:collapse;font-size:13px;width:100%}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+thead th{font:600 11px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);position:sticky;top:0;background:var(--paper)}
+.mono{font-family:var(--mono);font-size:12.5px}
+.holes{min-width:1100px;font-variant-numeric:tabular-nums}
+.holes th:first-child{font:600 13px var(--mono);color:var(--ink)}
+.holes td.hc{font:12px/1.25 var(--mono);min-width:64px;border-left:1px solid var(--line)}
+.holes td.hc b{display:block}
+.holes td.hc .pl{color:var(--muted);font-size:11px}
+.holes td.empty{background:transparent}
+.holes td.gap,.holes th.gap{width:14px;background:var(--bg);border-bottom:none}
+.holes td.net{font:600 12px var(--mono);color:var(--accent);white-space:nowrap}
+.holes td.rl{font:11.5px var(--mono);color:var(--muted);white-space:nowrap}
+.holes tbody tr:nth-child(odd){background:color-mix(in srgb,var(--bg) 45%,transparent)}
+.k-res{box-shadow:inset 3px 0 0 var(--kres)} .k-cap{box-shadow:inset 3px 0 0 var(--kcap)} .k-ecap{box-shadow:inset 3px 0 0 var(--kecap)}
+.k-dio{box-shadow:inset 3px 0 0 var(--kdio)} .k-led{box-shadow:inset 3px 0 0 var(--kled)} .k-wire{box-shadow:inset 3px 0 0 var(--kwire)}
+.k-chip,.k-reg,.k-tb,.k-pot,.k-hdr{box-shadow:inset 3px 0 0 var(--kmisc)}
+.bom td:first-child{white-space:nowrap}
+ol.steps{margin:0;padding-left:22px;display:grid;gap:12px;max-width:80ch}
+ol.steps li::marker{font:600 14px var(--mono);color:var(--accent)}
+.note{font-size:13.5px;color:var(--muted)}
+.warn{border-left:3px solid var(--r3v3);padding:8px 12px;background:var(--paper);border-radius:0 8px 8px 0;max-width:80ch}
+code{font:13px var(--mono);background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+/* svg: schematic */
+.schem .sw{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round}
+.schem .sc{fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.schem .sfill{fill:var(--ink);stroke:var(--ink)}
+.schem .sop{fill:var(--paper);stroke:var(--ink);stroke-width:1.8}
+.schem .scomp{fill:var(--accent-soft);stroke:var(--ink);stroke-width:1.8}
+.schem .sdot{fill:var(--ink)}
+.schem .sterm{fill:var(--paper);stroke:var(--ink);stroke-width:1.8}
+.schem .svref{fill:var(--rvref);stroke:none}
+.schem .sbox{fill:none;stroke:var(--line);stroke-width:1.2;stroke-dasharray:4 4}
+.schem text{fill:var(--ink)}
+.schem .sbt{font:600 11px var(--mono);letter-spacing:.1em;fill:var(--muted)}
+.schem .sref{font:600 12px var(--mono)}
+.schem .sval{font:12px var(--mono);fill:var(--muted)}
+.schem .ssmall{font:12px var(--body);fill:var(--muted)}
+.schem .ssign{font:700 14px var(--mono)}
+.schem .snet{font:600 12px var(--mono);fill:var(--accent)}
+.schem .vrefc{fill:var(--rvref)} .schem .v33c{fill:var(--r3v3)}
+/* svg: board */
+.board .pcb{fill:var(--pcb)}
+.board .strip{fill:var(--strip);opacity:.55}
+.board .hole{fill:var(--pcbhole)}
+.board .rail{opacity:.28}
+.board .r3v3{fill:var(--r3v3)} .board .rgnd{fill:var(--rgnd)} .board .rvref{fill:var(--rvref)}
+.board .railtxt{font:600 10px var(--mono)}
+.board .r3v3t{fill:var(--r3v3)} .board .rgndt{fill:var(--rgnd)} .board .rvreft{fill:var(--rvref)}
+.board .rownum,.board .colname{font:11px var(--mono);fill:var(--muted)}
+.board .chip{fill:var(--chip)} .board .notch{fill:var(--pcb)} .board .pin1{fill:var(--chiptxt)}
+.board .chiptxt{font:700 13px var(--mono);fill:var(--chiptxt)} .board .chipsub{font:10px var(--mono);fill:var(--chiptxt);opacity:.8}
+.board .pinpad{fill:#b9b9b9}
+.board .lead{stroke:#8a8a8a;stroke-width:1.6}
+.board .pad,.board .wend{fill:var(--ink)}
+.board .wire{fill:none;stroke:var(--kwire);stroke-width:2.4;stroke-dasharray:5 3}
+.board .body{stroke:var(--ink);stroke-width:.8}
+.board .k-res .body{fill:var(--kres)} .board .k-cap .body{fill:var(--kcap)} .board .k-ecap .body{fill:var(--kecap)}
+.board .k-dio .body{fill:#3a3a3a} .board .k-led .body{fill:var(--kled)} .board .band{fill:#e6e6e6}
+.board .k-reg .body,.board .k-tb .body,.board .k-pot .body,.board .k-hdr .body{fill:var(--kmisc);opacity:.85}
+.board .ref{font:600 9.5px var(--mono);fill:var(--ink);paint-order:stroke;stroke:var(--pcb);stroke-width:3px}
+.board .plus{font:700 11px var(--mono);fill:var(--ink)}
+.board .part{cursor:pointer}
+.board .part.hl .body,.board .part.hl .chip{stroke:var(--hl);stroke-width:3}
+.board .part.hl .wire,.board .part.hl .lead{stroke:var(--hl)}
+tr.hl td,td.hl{background:color-mix(in srgb,var(--hl) 22%,transparent)!important}
+[data-ref]:focus-visible{outline:2px solid var(--hl)}
+
+svg{background:#fff}</style><rect x="10" y="10" width="700" height="300" rx="8" class="sbox"/>
+<text x="20" y="28" class="sbt" text-anchor="start">POWER  battery (half A) > LM7805 > +5V</text>
+<circle cx="45" cy="90" r="5" class="sterm"/><circle cx="45" cy="200" r="5" class="sterm"/>
+<text x="33" y="94" class="ssign" text-anchor="end">+</text>
+<text x="33" y="204" class="ssign" text-anchor="end">-</text>
+<text x="30" y="60" class="sref" text-anchor="start">TB1</text>
+<text x="30" y="73" class="sval" text-anchor="start">from half A</text>
+<polyline points="50,90 300,90" class="sw"/>
+<text x="60" y="82" class="snet" text-anchor="start">VBAT</text>
+<circle cx="120" cy="90" r="3.2" class="sdot"/>
+<polyline points="120,90 120,116.0" class="sc"/>
+<polyline points="120,124.0 120,150" class="sc"/>
+<polyline points="109,116.0 131,116.0" class="sc"/>
+<polyline points="109,124.0 131,124.0" class="sc"/>
+<text x="135" y="117.0" class="sref" text-anchor="start">C1</text>
+<text x="135" y="130.0" class="sval" text-anchor="start">0.33 uF</text>
+<polyline points="120,150 120,158" class="sw"/>
+<polyline points="110,158 130,158" class="sw"/>
+<polyline points="114,162 126,162" class="sw"/>
+<polyline points="118,166 122,166" class="sw"/>
+<circle cx="200" cy="90" r="3.2" class="sdot"/>
+<polyline points="200,90 200,116.0" class="sc"/>
+<polyline points="200,124.0 200,150" class="sc"/>
+<polyline points="189,116.0 211,116.0" class="sc"/>
+<path d="M189 127.0 Q200 121.0 211 127.0" class="sc"/>
+<text x="184" y="113.0" class="sval" text-anchor="middle">+</text>
+<text x="215" y="117.0" class="sref" text-anchor="start">C2</text>
+<text x="215" y="130.0" class="sval" text-anchor="start">10 uF</text>
+<polyline points="200,150 200,158" class="sw"/>
+<polyline points="190,158 210,158" class="sw"/>
+<polyline points="194,162 206,162" class="sw"/>
+<polyline points="198,166 202,166" class="sw"/>
+<polyline points="50,200 80,200" class="sw"/>
+<polyline points="80,200 80,208" class="sw"/>
+<polyline points="70,208 90,208" class="sw"/>
+<polyline points="74,212 86,212" class="sw"/>
+<polyline points="78,216 82,216" class="sw"/>
+<rect x="300" y="66" width="100" height="56" rx="4" class="scomp"/>
+<text x="350" y="90" class="sref" text-anchor="middle">U1</text>
+<text x="350" y="104" class="sval" text-anchor="middle">LM7805</text>
+<text x="306" y="84" class="ssign" text-anchor="start">IN</text>
+<text x="394" y="84" class="ssign" text-anchor="end">OUT</text>
+<text x="350" y="118" class="ssign" text-anchor="middle">GND</text>
+<polyline points="350,122 350,150" class="sw"/>
+<polyline points="350,150 350,158" class="sw"/>
+<polyline points="340,158 360,158" class="sw"/>
+<polyline points="344,162 356,162" class="sw"/>
+<polyline points="348,166 352,166" class="sw"/>
+<polyline points="400,90 680,90" class="sw"/>
+<circle cx="450" cy="90" r="3.2" class="sdot"/>
+<polyline points="450,90 450,116.0" class="sc"/>
+<polyline points="450,124.0 450,150" class="sc"/>
+<polyline points="439,116.0 461,116.0" class="sc"/>
+<path d="M439 127.0 Q450 121.0 461 127.0" class="sc"/>
+<text x="434" y="113.0" class="sval" text-anchor="middle">+</text>
+<text x="465" y="117.0" class="sref" text-anchor="start">C3</text>
+<text x="465" y="130.0" class="sval" text-anchor="start">10 uF</text>
+<polyline points="450,150 450,158" class="sw"/>
+<polyline points="440,158 460,158" class="sw"/>
+<polyline points="444,162 456,162" class="sw"/>
+<polyline points="448,166 452,166" class="sw"/>
+<circle cx="530" cy="90" r="3.2" class="sdot"/>
+<polyline points="530,90 530,116.0" class="sc"/>
+<polyline points="530,124.0 530,150" class="sc"/>
+<polyline points="519,116.0 541,116.0" class="sc"/>
+<polyline points="519,124.0 541,124.0" class="sc"/>
+<text x="545" y="117.0" class="sref" text-anchor="start">C4</text>
+<text x="545" y="130.0" class="sval" text-anchor="start">0.1 uF</text>
+<polyline points="530,150 530,158" class="sw"/>
+<polyline points="520,158 540,158" class="sw"/>
+<polyline points="524,162 536,162" class="sw"/>
+<polyline points="528,166 532,166" class="sw"/>
+<circle cx="610" cy="90" r="3.2" class="sdot"/>
+<polyline points="610,90 610,107.0 604,109.16666666666667 616,113.5 604,117.83333333333333 616,122.16666666666667 604,126.5 616,130.83333333333334 610,133.0 610,150" class="sc"/>
+<text x="621" y="117.0" class="sref" text-anchor="start">R1</text>
+<text x="621" y="130.0" class="sval" text-anchor="start">1 k</text>
+<polyline points="610,150 610,169.5" class="sc"/>
+<polyline points="610,185.5 610,205" class="sc"/>
+<path d="M602 169.5 L618 169.5 L610 185.5 Z" class="sfill"/>
+<polyline points="602,185.5 618,185.5" class="sc"/>
+<path d="M621 173.5 l8 -5 m-4 0 l4 0 l0 4" class="sc"/>
+<path d="M621 180.5 l8 -5 m-4 0 l4 0 l0 4" class="sc"/>
+<text x="624" y="174.5" class="sref" text-anchor="start">LED1</text>
+<text x="624" y="187.5" class="sval" text-anchor="start"></text>
+<polyline points="610,205 610,213" class="sw"/>
+<polyline points="600,213 620,213" class="sw"/>
+<polyline points="604,217 616,217" class="sw"/>
+<polyline points="608,221 612,221" class="sw"/>
+<text x="688" y="94" class="snet v33c" text-anchor="end">+5V</text>
+<text x="24" y="262" class="ssmall" text-anchor="start">No reverse diode: the distribution board's input is already reverse-protected,</text>
+<text x="24" y="278" class="ssmall" text-anchor="start">and the LM7805 needs about 7 V in (battery empty = 7.5 V). Heat at 0.2 A: about 1 W,</text>
+<text x="24" y="294" class="ssmall" text-anchor="start">so it sits on the kit heatsink.</text>
+<rect x="720" y="10" width="530" height="300" rx="8" class="sbox"/>
+<text x="730" y="28" class="sbt" text-anchor="start">LOADS  6 tape boards, SR-04, 4 bump switches</text>
+<rect x="750" y="56" width="120" height="84" rx="6" class="sop"/>
+<text x="810" y="80" class="sref" text-anchor="middle">tape board</text>
+<text x="810" y="95" class="sval" text-anchor="middle">x 6 (LM393)</text>
+<text x="810" y="112" class="sval" text-anchor="middle">pot sets the</text>
+<text x="810" y="125" class="sval" text-anchor="middle">threshold</text>
+<text x="876" y="66" class="ssign" text-anchor="start">VCC</text>
+<text x="876" y="94" class="ssign" text-anchor="start">GND</text>
+<text x="876" y="122" class="ssign" text-anchor="start">OUT</text>
+<polyline points="921,70 939,70" class="sw"/>
+<text x="930" y="64" class="snet v33c" text-anchor="middle">+5V</text>
+<polyline points="870,70 921,70" class="sw"/>
+<polyline points="870,98 930,98" class="sw"/>
+<polyline points="930,98 930,106" class="sw"/>
+<polyline points="920,106 940,106" class="sw"/>
+<polyline points="924,110 936,110" class="sw"/>
+<polyline points="928,114 932,114" class="sw"/>
+<polyline points="870,126 960,126" class="sw"/>
+<text x="964" y="130" class="ssmall" text-anchor="start">to its port pin (direct)</text>
+<text x="750" y="170" class="ssmall" text-anchor="start">VCC and GND plug into a hub socket J1-J6;</text>
+<text x="750" y="186" class="ssmall" text-anchor="start">OUT goes straight to the Uno32 port.</text>
+<polyline points="1101,52 1119,52" class="sw"/>
+<text x="1110" y="46" class="snet v33c" text-anchor="middle">+5V</text>
+<polyline points="1110,52 1110,69.0 1104,71.16666666666667 1116,75.5 1104,79.83333333333333 1116,84.16666666666667 1104,88.5 1116,92.83333333333333 1110,95.0 1110,112" class="sc"/>
+<text x="1099" y="79.0" class="sref" text-anchor="end">R2-R5</text>
+<text x="1099" y="92.0" class="sval" text-anchor="end">10 k</text>
+<circle cx="1110" cy="112" r="3.2" class="sdot"/>
+<polyline points="1110,112 1180,112" class="sw"/>
+<text x="1184" y="116" class="ssmall" text-anchor="start">port</text>
+<text x="1118" y="128" class="snet" text-anchor="start">SIG</text>
+<polyline points="1110,112 1110,150" class="sw"/>
+<circle cx="1110" cy="153" r="3.5" class="sterm"/><circle cx="1110" cy="197" r="3.5" class="sterm"/>
+<polyline points="1110,156 1132,190" class="sc"/>
+<polyline points="1110,200 1110,215" class="sw"/>
+<polyline points="1110,215 1110,223" class="sw"/>
+<polyline points="1100,223 1120,223" class="sw"/>
+<polyline points="1104,227 1116,227" class="sw"/>
+<polyline points="1108,231 1112,231" class="sw"/>
+<text x="1140" y="160" class="sref" text-anchor="start">bump switch</text>
+<text x="1140" y="174" class="sval" text-anchor="start">x 4: NO to SIG,</text>
+<text x="1140" y="188" class="sval" text-anchor="start">COM to GND</text>
+<text x="1000" y="262" class="ssmall" text-anchor="start">Reads high (5 V) when free,</text>
+<text x="1000" y="278" class="ssmall" text-anchor="start">low (0 V) when the switch is hit.</text></svg>

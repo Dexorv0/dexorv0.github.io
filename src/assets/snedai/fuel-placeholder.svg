@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700" font-family="'IBM Plex Mono', ui-monospace, monospace">
+  <rect width="1200" height="700" fill="#16324f"/>
+  <defs>
+    <pattern id="g" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#2b4d70" stroke-width="1"/></pattern>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e8eef5"/></marker>
+  </defs>
+  <rect width="1200" height="700" fill="url(#g)"/>
+  <g fill="none" stroke="#e8eef5" stroke-width="3">
+    <!-- ground line -->
+    <path d="M60 360H560" stroke-dasharray="10 8"/>
+    <!-- tanks -->
+    <rect x="90" y="400" width="200" height="200" rx="40"/>
+    <rect x="330" y="400" width="200" height="200" rx="40"/>
+    <path d="M90 470H290M330 520H530" stroke="#f2b544" stroke-width="4"/>
+    <!-- level probes -->
+    <path d="M190 300V560M430 300V560"/>
+    <rect x="165" y="270" width="50" height="34"/>
+    <rect x="405" y="270" width="50" height="34"/>
+    <!-- air sensor -->
+    <circle cx="640" cy="230" r="42"/>
+    <path d="M610 230h60M640 200v60" stroke-width="2"/>
+    <!-- wires to gateway -->
+    <path d="M190 270V190H760" marker-end="url(#a)"/>
+    <path d="M430 270V210H760" marker-end="url(#a)"/>
+    <path d="M682 230H760" marker-end="url(#a)"/>
+    <!-- gateway -->
+    <rect x="770" y="160" width="130" height="100"/>
+    <path d="M900 210H960" marker-end="url(#a)"/>
+    <!-- monitor -->
+    <rect x="970" y="130" width="190" height="140"/>
+    <path d="M1065 270V310M1020 310H1110"/>
+    <path d="M990 240L1030 200L1070 225L1110 170L1140 185" stroke="#f2b544"/>
+  </g>
+  <g fill="#e8eef5" font-size="20">
+    <text x="60" y="60" font-size="26" letter-spacing="3">PLATE · FUEL MONITORING SYSTEM</text>
+    <text x="60" y="92" font-size="16" fill="#9fb6cc">Concept diagram · not to scale</text>
+    <text x="120" y="640">TANK 1</text>
+    <text x="360" y="640">TANK 2</text>
+    <text x="70" y="380" font-size="15" fill="#9fb6cc">GROUND LEVEL</text>
+    <text x="225" y="292" font-size="15">LEVEL PROBE</text>
+    <text x="465" y="292" font-size="15">LEVEL PROBE</text>
+    <text x="580" y="305" font-size="15">AIR-QUALITY SENSOR</text>
+    <text x="785" y="200" font-size="16">SENSOR</text>
+    <text x="785" y="225" font-size="16">GATEWAY</text>
+    <text x="975" y="300" font-size="15">DESKTOP APP</text>
+    <text x="975" y="335" font-size="13" fill="#9fb6cc">levels · inventory · alerts</text>
+  </g>
+</svg>

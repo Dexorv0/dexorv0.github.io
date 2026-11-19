@@ -1,0 +1,93 @@
+---
+import '@fontsource/playfair-display/700.css';
+import '@fontsource/playfair-display/800.css';
+import '@fontsource/playfair-display/900.css';
+import '@fontsource/playfair-display/700-italic.css';
+import '@fontsource-variable/newsreader';
+import '@fontsource-variable/newsreader/wght-italic.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/600.css';
+import '../styles/global.css';
+import Masthead from '../components/Masthead.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  fullMasthead?: boolean;
+  ogImage?: string;
+}
+const { title, description = site.description, fullMasthead = false, ogImage } = Astro.props;
+const pageTitle = title ? `${title} · ${site.name}` : `${site.name} · ${site.paper}`;
+const origin = Astro.site ?? Astro.url.origin;
+const canonical = new URL(Astro.url.pathname, origin);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#f3eee3" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    {ogImage && <meta property="og:image" content={new URL(ogImage, origin)} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <Masthead full={fullMasthead} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+
+    <dialog class="lightbox" aria-label="Enlarged figure">
+      <button type="button" data-close>Close ✕</button>
+      <img alt="" />
+      <p></p>
+    </dialog>
+
+    <script>
+      // Fade elements in as they scroll into view.
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) {
+            if (e.isIntersecting) {
+              e.target.classList.add('is-visible');
+              io.unobserve(e.target);
+            }
+          }
+        },
+        { rootMargin: '0px 0px -8% 0px' }
+      );
+      document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+      // Click any figure image to enlarge it.
+      const dlg = document.querySelector<HTMLDialogElement>('dialog.lightbox')!;
+      const big = dlg.querySelector('img')!;
+      const cap = dlg.querySelector('p')!;
+      document.addEventListener('click', (ev) => {
+        const img = (ev.target as HTMLElement).closest<HTMLImageElement>('.zoomable figure img, img[data-zoom]');
+        if (!img) return;
+        big.src = img.currentSrc || img.src;
+        big.alt = img.alt;
+        cap.textContent = img.closest('figure')?.querySelector('figcaption')?.textContent ?? img.alt;
+        dlg.showModal();
+      });
+      dlg.addEventListener('click', (ev) => {
+        if (ev.target === dlg || (ev.target as HTMLElement).hasAttribute('data-close')) dlg.close();
+      });
+    </script>
+  </body>
+</html>

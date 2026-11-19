@@ -1,0 +1,69 @@
+---
+import { site } from '../data/site';
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="wrap">
+    <hr class="rule-double" />
+    <div class="cols">
+      <div>
+        <p class="nameplate-xs">{site.name}</p>
+        <p class="small">{site.paper} · {site.city}</p>
+      </div>
+      <ul class="links">
+        <li><a href={`mailto:${site.email}`}>Email</a></li>
+        <li><a href={site.linkedin} rel="me noopener" target="_blank">LinkedIn</a></li>
+        <li><a href={site.github} rel="me noopener" target="_blank">GitHub</a></li>
+      </ul>
+      <p class="small colophon">
+        Set in Playfair Display, Newsreader and IBM Plex Mono. Printed with Astro. © {year} {site.name}.
+      </p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    margin-top: 5rem;
+    padding-bottom: 2.5rem;
+  }
+  .cols {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1.4fr;
+    gap: 1.5rem;
+    padding-top: 1.2rem;
+    align-items: start;
+  }
+  .nameplate-xs {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 1.5rem;
+    margin: 0;
+    line-height: 1.1;
+  }
+  .small {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin: 0.2rem 0 0;
+  }
+  .links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    gap: 1.2rem;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .colophon {
+    font-style: italic;
+  }
+  @media (max-width: 760px) {
+    .cols {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

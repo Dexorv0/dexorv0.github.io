@@ -1,0 +1,163 @@
+---
+// One entry on the Experience or Education page: a "newspaper clipping" with a date rail.
+interface Props {
+  period: string;
+  dateline: string;
+  title: string;
+  org: string;
+  summary: string;
+  tag?: string;
+  chipsLabel?: string;
+  chips?: string[];
+  extraLabel?: string;
+  extra?: string[];
+  link?: { href: string; label: string };
+}
+const { period, dateline, title, org, summary, tag, chipsLabel, chips = [], extraLabel, extra = [], link } = Astro.props;
+const year = period.match(/\d{4}/)?.[0] ?? '';
+---
+
+<article class="entry reveal">
+  <div class="rail">
+    <span class="year">{year}</span>
+    {tag && <span class="label">{tag}</span>}
+  </div>
+  <div class="clip">
+    <p class="label">{period}</p>
+    <h2 class="headline">{title}</h2>
+    <p class="org">{org}</p>
+    <p class="summary"><span class="dateline">{dateline} —</span> {summary}</p>
+    <div class="content zoomable"><slot /></div>
+    {
+      extra.length > 0 && (
+        <div class="block">
+          <h3 class="label">{extraLabel}</h3>
+          <p class="extra">{extra.join(' · ')}</p>
+        </div>
+      )
+    }
+    {
+      chips.length > 0 && (
+        <div class="block">
+          <h3 class="label">{chipsLabel}</h3>
+          <ul class="chips">
+            {chips.map((c) => (
+              <li>{c}</li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
+    {link && <a class="more" href={link.href}>{link.label} →</a>}
+  </div>
+</article>
+
+<style>
+  .entry {
+    display: grid;
+    grid-template-columns: 9rem minmax(0, 1fr);
+    gap: 2rem;
+    padding: 2rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .rail {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    border-right: 1px solid var(--rule);
+    padding-right: 1rem;
+    position: relative;
+  }
+  .year {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 2.8rem;
+    line-height: 1;
+  }
+  .clip {
+    max-width: 50rem;
+  }
+  .clip > .label {
+    margin: 0;
+  }
+  .headline {
+    font-size: clamp(1.6rem, 3vw, 2.3rem);
+    margin: 0.2rem 0 0.1rem;
+  }
+  .org {
+    font-style: italic;
+    font-size: 1.2rem;
+    margin: 0 0 0.8rem;
+    color: var(--ink-2);
+  }
+  .summary {
+    font-size: 1.15rem;
+    margin: 0 0 0.6rem;
+  }
+  .dateline {
+    font-variant: small-caps;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  .content :global(p) {
+    margin: 0.6rem 0;
+  }
+  .content :global(ul) {
+    padding-left: 1.2rem;
+    margin: 0.6rem 0;
+  }
+  .content :global(li) {
+    margin: 0.45rem 0;
+  }
+  .content :global(.fig) {
+    margin: 1.2rem 0;
+  }
+  .content :global(.fig img) {
+    max-height: 26rem;
+    width: auto;
+    max-width: 100%;
+    cursor: zoom-in;
+  }
+  .content :global(h4) {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    margin: 1.2rem 0 0.2rem;
+  }
+  .content :global(li::marker) {
+    color: var(--accent);
+  }
+  .block {
+    margin-top: 1.2rem;
+  }
+  .block h3 {
+    margin: 0 0 0.5rem;
+    font-weight: 400;
+  }
+  .extra {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+  .more {
+    display: inline-block;
+    margin-top: 1.2rem;
+    font-style: italic;
+  }
+  @media (max-width: 700px) {
+    .entry {
+      grid-template-columns: 1fr;
+      gap: 0.6rem;
+    }
+    .rail {
+      flex-direction: row;
+      align-items: baseline;
+      gap: 1rem;
+      border-right: 0;
+      border-bottom: 1px solid var(--rule-soft);
+      padding: 0 0 0.4rem;
+    }
+    .year {
+      font-size: 2rem;
+    }
+  }
+</style>

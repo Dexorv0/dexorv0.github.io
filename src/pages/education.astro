@@ -1,0 +1,58 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import RecordEntry from '../components/RecordEntry.astro';
+
+const entries = (await getCollection('education')).sort((a, b) => +b.data.sortDate - +a.data.sortDate);
+const rendered = await Promise.all(entries.map(async (e) => ({ e, Content: (await render(e)).Content })));
+---
+
+<Base title="Education" description="Education of Corentin Lelion Ferlet: B.S. Electrical Engineering at UC Santa Cruz, computer science and business at Santa Monica College, economics in Dublin.">
+  <div class="wrap">
+    <header class="page-head">
+      <p class="kicker">Section D · The Record</p>
+      <h1 class="headline">Education</h1>
+      <p class="dek">
+        Business first, then engineering. Below are my schools and, for each one, what the classes actually asked me to build
+        and solve.
+      </p>
+    </header>
+
+    <div class="intro-bar">
+      <span class="label">{entries.length} entries · newest first</span>
+    </div>
+
+    {
+      rendered.map(({ e, Content }) => (
+        <RecordEntry
+          period={e.data.period}
+          dateline={e.data.dateline}
+          title={e.data.credential}
+          org={e.data.school}
+          summary={e.data.summary}
+          extraLabel="Selected coursework"
+          extra={e.data.coursework}
+          chipsLabel="Honors"
+          chips={e.data.honors}
+        >
+          <Content />
+        </RecordEntry>
+      ))
+    }
+  </div>
+</Base>
+
+<style>
+  .page-head {
+    padding: 2.2rem 0 1rem;
+    max-width: 60rem;
+  }
+  .page-head .headline {
+    font-size: clamp(2.6rem, 7vw, 5rem);
+  }
+  .intro-bar {
+    border-top: 4px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    padding: 0.6rem 0;
+  }
+</style>

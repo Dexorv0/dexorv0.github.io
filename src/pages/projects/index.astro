@@ -1,0 +1,89 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import StoryCard from '../../components/StoryCard.astro';
+
+const projects = (await getCollection('projects', (p) => !p.data.draft)).sort(
+  (a, b) => +b.data.sortDate - +a.data.sortDate
+);
+const disciplines = [...new Set(projects.flatMap((p) => p.data.disciplines))];
+---
+
+<Base title="Projects" description="Projects by Corentin Lelion Ferlet: robots, rockets, analog circuits and web platforms.">
+  <div class="wrap">
+    <header class="page-head">
+      <p class="kicker">Section B · The Projects Desk</p>
+      <h1 class="headline">Projects</h1>
+      <p class="dek">
+        Robots, rockets, circuits and software, each written up like a news story: what the problem was, what I built, and how
+        it turned out.
+      </p>
+    </header>
+
+    <div class="filters" role="group" aria-label="Filter by discipline">
+      <button type="button" class="chip" aria-pressed="true" data-filter="all">All ({projects.length})</button>
+      {
+        disciplines.map((d) => (
+          <button type="button" class="chip" aria-pressed="false" data-filter={d}>
+            {d}
+          </button>
+        ))
+      }
+    </div>
+
+    <section class="grid">
+      {projects.map((p, i) => <StoryCard project={p} eager={i < 3} />)}
+    </section>
+  </div>
+</Base>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  const cards = document.querySelectorAll<HTMLElement>('[data-disciplines]');
+  buttons.forEach((btn) =>
+    btn.addEventListener('click', () => {
+      const f = btn.dataset.filter!;
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      cards.forEach((c) => {
+        c.hidden = f !== 'all' && !c.dataset.disciplines!.split(',').includes(f);
+      });
+    })
+  );
+</script>
+
+<style>
+  .page-head {
+    padding: 2.2rem 0 1rem;
+    max-width: 60rem;
+  }
+  .page-head .headline {
+    font-size: clamp(2.6rem, 7vw, 5rem);
+  }
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    border-top: 4px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    padding: 0.7rem 0;
+    margin-bottom: 2rem;
+  }
+  .filters .chip {
+    cursor: pointer;
+    font-size: 0.75rem;
+    padding: 0.35rem 0.8rem;
+    color: var(--ink);
+  }
+  .filters .chip[aria-pressed='true'] {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+    gap: 2.6rem 2rem;
+  }
+  .grid > :global([hidden]) {
+    display: none;
+  }
+</style>

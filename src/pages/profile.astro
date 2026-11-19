@@ -1,0 +1,310 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+import portrait from '../assets/bio/portrait.jpg';
+import liftoff from '../assets/rocket/liftoff.jpg';
+import fight from '../assets/muaythai/fight.jpg';
+import club from '../assets/muaythai/team.jpg';
+
+// "Life in dates" timeline. Add a line here when something new happens.
+const timeline = [
+  { when: 'Fall 2020', what: 'Leave France at 18. Three months of English at EC English Language Centres, Santa Monica.' },
+  { when: 'Jan – Jun 2021', what: 'Certificate in Economics, Griffith College Dublin, Ireland.' },
+  { when: 'Summer 2021', what: 'Assistant technician at Elisath, Messein, France.' },
+  { when: 'Sep 2021 – 2023', what: 'Associate degree in business, marketing focus, Santa Monica College.' },
+  { when: 'Sep 2023 – Dec 2024', what: 'Computer science, math and physics at Santa Monica College to transfer into engineering.' },
+  { when: 'Jan – Aug 2025', what: 'IT consultant for Groupe SNEDAI in Abidjan, Côte d’Ivoire.' },
+  { when: 'Fall 2025', what: 'Start at UC Santa Cruz in computer engineering, switch to electrical engineering the same quarter. Dean’s Honors. Join the rocket team.' },
+  { when: 'March 2026', what: 'Become a coach officer of the UCSC Muay Thai club.' },
+  { when: 'June 2026', what: 'First place in the 10K COTS category at IREC with the UCSC Rocket Team and our rocket, REDLINE.' },
+  { when: 'Fall 2026', what: 'ECE 118 robot and the start of the senior capstone.' },
+  { when: 'June 2027', what: 'Expected graduation, B.S. Electrical Engineering.' },
+];
+---
+
+<Base title="Profile" description="About Corentin Lelion Ferlet: from France to Santa Monica, Dublin, Abidjan and UC Santa Cruz.">
+  <article class="wrap profile">
+    <header class="page-head">
+      <p class="kicker">Section E · Profile</p>
+      <h1 class="headline">The Long Way Into Engineering</h1>
+      <p class="dek">
+        I studied how to sell technology before I learned how to build it. This is how that happened, and where I would like
+        it to go.
+      </p>
+      <div class="byline">
+        <span>By <strong>Corentin Lelion Ferlet</strong></span>
+        <span class="label">{site.city}</span>
+      </div>
+    </header>
+
+    <div class="layout">
+      <div class="body">
+        <figure class="float-fig">
+          <Image src={portrait} alt="Portrait of Corentin Lelion Ferlet" widths={[400, 700]} sizes="(max-width: 700px) 100vw, 340px" data-zoom />
+        </figure>
+
+        <p class="first">
+          I was born and raised in France. At 18 I decided that my studies would happen in English. I started with three months
+          at the EC English language school in Santa Monica, California, then spent a semester at Griffith College in Dublin,
+          where I earned a certificate in economics.
+        </p>
+        <p>
+          In September 2021 I started at Santa Monica College and earned an associate degree in business, with my coursework
+          focused on marketing. Between semesters I worked as a technician at Elisath in France, assembling and installing
+          electronic systems, and I noticed where I felt most at ease.
+        </p>
+
+        <blockquote>“I realized that I am more at ease using my hands, on the physical side of the work.”</blockquote>
+
+        <p>
+          So I changed course. From September 2023 to December 2024 I took computer science, calculus and physics at Santa
+          Monica College. It added up to about the level of a second associate degree, but since I was transferring, no diploma
+          was issued. UC Santa Cruz admitted me as a computer engineering major, and during my first quarter, in Fall 2025, I
+          switched to electrical engineering to focus on analog electronics, control and mechatronics.
+        </p>
+
+        <h2>The year in Abidjan</h2>
+        <p>
+          Before UC Santa Cruz, I spent eight months in Abidjan, Côte d’Ivoire, as an IT consultant for Groupe SNEDAI. It was the
+          first time my two educations met. Some mornings I presented a digitization plan to a client’s management team; in the
+          afternoon I was in a hospital installing the computers, network equipment and medical machines that plan called for. I
+          also built a desktop application that reads fuel-level sensors for gas stations, and I rebuilt the Snedai Technologies
+          website.
+        </p>
+
+        <h2>Rockets and robots</h2>
+        <p>
+          At UC Santa Cruz I joined the rocket team’s vehicle sub-team, laying up fiberglass and carbon-fiber airframes and helping
+          on launch days. In June 2026 the team took first place in the 10K COTS category at the International Rocket Engineering
+          Competition in Midland, Texas, with our full-scale rocket, REDLINE.
+        </p>
+        <p>
+          In ECE 118 I am responsible for the electronics of our autonomous robot: the detector boards, the wiring and the power
+          distribution. For my senior capstone I brought in a problem from the gym: a robot that holds the pads for Muay Thai
+          training.
+        </p>
+
+        <figure class="wide-fig">
+          <Image src={liftoff} alt="A team rocket lifting off above green hills" widths={[700, 1200]} sizes="(max-width: 900px) 100vw, 760px" data-zoom />
+          <figcaption><span class="fig-num">Fig.</span> Liftoff at a UCSC Rocket Team launch.</figcaption>
+        </figure>
+
+        <h2>Muay Thai</h2>
+        <figure class="float-fig">
+          <Image src={fight} alt="A Muay Thai bout at a club event in a UC Santa Cruz gym" widths={[400, 700]} sizes="(max-width: 700px) 100vw, 340px" data-zoom />
+          <figcaption><span class="fig-num">Fig.</span> A bout at a club event on campus.</figcaption>
+        </figure>
+        <p>
+          Muay Thai is my sport. I train regularly and I have competed in a few fights. Since March 2026 I have been a coach officer
+          of the UC Santa Cruz Muay Thai club: I help run the training sessions. With the club we go to fight events and visit other gyms, so that
+          everyone gets better together.
+        </p>
+        <p>
+          The club has a very good spirit, and every officer has a role: president, marketing, outreach, finance and the budget,
+          and coaching. Running it as a team has taught me a lot about organization and about leading people.
+        </p>
+
+        <figure class="wide-fig club">
+          <Image src={club} alt="The UC Santa Cruz Muay Thai club posing with medals and a trophy at a fight event" widths={[700, 1200]} sizes="(max-width: 900px) 100vw, 760px" data-zoom />
+          <figcaption><span class="fig-num">Fig.</span> The UCSC Muay Thai club after a fight event.</figcaption>
+        </figure>
+
+        <h2>Work on the side</h2>
+        <p>
+          Since August 2026 I have worked at the front desk of AlliedMMA, a martial arts gym in Capitola, where I handle the daily
+          administrative work and am slowly building a new website for its local memberships. Since September 2026 I have also
+          worked at the Rachel Carson dining hall on campus. Neither job is about engineering, but they let me save and invest on
+          the side, in stocks, crypto and retirement accounts.
+        </p>
+
+        <h2>Outside the lab</h2>
+        <p>
+          I love being outdoors: hiking, exploring parks and nature spots, beaches and swimming. I hold a boat license and enjoy
+          anything on the water, and I have my motorcycle and car licenses too. I play a lot of sports besides Muay Thai.
+        </p>
+        <p>
+          Living in France, the United States, Ireland and Côte d’Ivoire gave me a taste for discovering new cultures, and I
+          travel whenever I can.
+        </p>
+
+        <h2>What comes next</h2>
+        <p>
+          I graduate in June 2027 and I am looking for roles where hardware meets the real world: electronics, mechatronics,
+          systems integration, field engineering. Longer term, I would like to start a company that builds physical products.
+        </p>
+        <p>New projects and jobs will appear on this site first.</p>
+        <p class="cta">
+          <a class="btn" href={`mailto:${site.email}`}>Email me</a>
+          <a class="btn ghost" href={site.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+        </p>
+      </div>
+
+      <aside class="dates">
+        <h2 class="dates-head">Life in Dates</h2>
+        <ol>
+          {
+            timeline.map((t) => (
+              <li class="reveal">
+                <span class="when">{t.when}</span>
+                <span class="what">{t.what}</span>
+              </li>
+            ))
+          }
+        </ol>
+      </aside>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .page-head {
+    padding: 2.2rem 0 1.4rem;
+    max-width: 62rem;
+  }
+  .page-head .headline {
+    font-size: clamp(2.2rem, 4.6vw, 3.6rem);
+  }
+  .page-head .dek {
+    font-size: clamp(1.15rem, 1.8vw, 1.4rem);
+  }
+  .byline {
+    display: flex;
+    gap: 1.6rem;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    padding: 0.6rem 0;
+    font-size: 0.95rem;
+    align-items: center;
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 20rem;
+    gap: 3rem;
+    align-items: start;
+    margin-top: 2rem;
+  }
+  .body {
+    max-width: 46rem;
+    font-size: 1.15rem;
+    line-height: 1.7;
+  }
+  .first::first-letter {
+    float: left;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 4.4em;
+    line-height: 0.8;
+    padding: 0.08em 0.1em 0 0;
+  }
+  .float-fig {
+    float: right;
+    width: min(46%, 300px);
+    margin: 0.3rem 0 1rem 1.6rem;
+  }
+  .float-fig :global(img) {
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: 50% 20%;
+  }
+  .wide-fig {
+    margin: 2rem 0;
+    clear: both;
+  }
+  .wide-fig :global(img) {
+    max-height: 70vh;
+    object-fit: cover;
+  }
+  .wide-fig.club :global(img) {
+    max-height: none;
+  }
+  .body h2 + .float-fig {
+    margin-top: 0.4rem;
+  }
+  .body h2 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.8rem;
+    margin: 2.4rem 0 0.6rem;
+    padding-top: 0.6rem;
+    border-top: 1px solid var(--rule);
+  }
+  blockquote {
+    margin: 2rem 0;
+    padding: 1rem 0;
+    border-top: 3px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.6rem;
+    line-height: 1.3;
+  }
+  .cta {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    margin-top: 1.6rem;
+  }
+  .dates {
+    position: sticky;
+    top: 1.2rem;
+    border-top: 4px solid var(--rule);
+    padding-top: 0.4rem;
+  }
+  .dates-head {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 1.3rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin: 0 0 0.6rem;
+  }
+  .dates ol {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0 1rem;
+    border-left: 2px solid var(--ink);
+  }
+  .dates li {
+    position: relative;
+    padding: 0 0 1rem;
+    display: flex;
+    flex-direction: column;
+    font-size: 0.95rem;
+    line-height: 1.4;
+  }
+  .dates li::before {
+    content: '';
+    position: absolute;
+    left: calc(-1rem - 6px);
+    top: 0.35rem;
+    width: 10px;
+    height: 10px;
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    border-radius: 50%;
+  }
+  .when {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+  }
+  @media (max-width: 1000px) {
+    .layout {
+      grid-template-columns: 1fr;
+    }
+    .dates {
+      position: static;
+    }
+  }
+  @media (max-width: 560px) {
+    .float-fig {
+      float: none;
+      width: 100%;
+      margin: 0 0 1rem;
+    }
+  }
+</style>

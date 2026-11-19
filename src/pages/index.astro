@@ -1,0 +1,539 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import StoryCard from '../components/StoryCard.astro';
+import { site, wire, numbers } from '../data/site';
+import portrait from '../assets/bio/portrait.jpg';
+
+const byDate = <T extends { data: { sortDate: Date } }>(a: T, b: T) => +b.data.sortDate - +a.data.sortDate;
+const projects = (await getCollection('projects', (p) => !p.data.draft)).sort(byDate);
+const featured = projects.filter((p) => p.data.featured);
+const [lead, ...side] = featured;
+const briefs = projects.filter((p) => !p.data.featured);
+const experience = (await getCollection('experience', (e) => e.data.kind !== 'Part-time')).sort(byDate);
+const education = (await getCollection('education')).sort(byDate);
+---
+
+<Base fullMasthead>
+  <div class="wrap">
+    <!-- ============ LEAD STORY ============ -->
+    <section class="above-fold">
+      <article class="lead-story">
+        <p class="kicker">About me</p>
+        <h2 class="headline lead-head">From Business School to the Electronics Bench</h2>
+        <p class="dek">
+          I am an electrical engineering student at UC Santa Cruz. I studied marketing before engineering, and I worked in France
+          and Côte d’Ivoire along the way. This site collects my projects, my work and my schooling.
+        </p>
+        <div class="lead-body">
+          <figure class="portrait">
+            <Image src={portrait} alt="Portrait of Corentin Lelion Ferlet in a white shirt against a dark red background" widths={[360, 600]} sizes="(max-width: 700px) 100vw, 300px" loading="eager" data-zoom />
+            <figcaption>Corentin Lelion Ferlet, UC Santa Cruz.</figcaption>
+          </figure>
+          <div class="columns">
+            <p class="dropcap">
+              I was born and raised in France. At 18 I moved abroad to study in English: a language school in Santa Monica, a
+              semester of economics in Dublin, then an associate degree in business with a focus on marketing at Santa Monica
+              College. Along the way I noticed that I was happiest with my hands on the hardware, so I went back to math, physics
+              and programming and transferred to UC Santa Cruz, where I am finishing a B.S. in Electrical Engineering.
+            </p>
+            <p>
+              Today I work on analog detector boards, composite rocket airframes and autonomous robots. Before UC Santa Cruz I spent
+              eight months in Abidjan with Groupe SNEDAI, meeting clients, installing equipment in hospitals and rebuilding a
+              company website.
+            </p>
+            <p>
+              I like being the person who can follow a project from the first conversation with a client to the last solder joint.
+            </p>
+            <p class="cont"><a href="/profile/">More about me →</a></p>
+          </div>
+        </div>
+      </article>
+
+      <aside class="rail">
+        <div class="box">
+          <h2 class="box-head">In This Edition</h2>
+          <ol class="toc">
+            <li><a href="/projects/"><span>Projects</span><span class="dots"></span><span>p. 2</span></a></li>
+            <li><a href="/experience/"><span>Experience</span><span class="dots"></span><span>p. 3</span></a></li>
+            <li><a href="/education/"><span>Education</span><span class="dots"></span><span>p. 4</span></a></li>
+            <li><a href="/profile/"><span>The Profile</span><span class="dots"></span><span>p. 5</span></a></li>
+            <li><a href="#contact"><span>Classifieds</span><span class="dots"></span><span>p. 6</span></a></li>
+          </ol>
+        </div>
+        <div class="box">
+          <h2 class="box-head">At a Glance</h2>
+          <dl class="glance">
+            <dt>Studying</dt><dd>B.S. Electrical Engineering, UC Santa Cruz. Expected June 2027.</dd>
+            <dt>Based in</dt><dd>{site.city}</dd>
+            <dt>Languages</dt><dd>French (native), English (fluent)</dd>
+            <dt>Strengths</dt><dd>Analog electronics, mechatronics, systems integration, client-facing work</dd>
+            <dt>Off the bench</dt><dd>Muay Thai coach officer at UCSC, sports, hiking, the ocean and travel</dd>
+          </dl>
+          <div class="cta">
+            <a class="btn" href={`mailto:${site.email}`}>Email</a>
+            <a class="btn ghost" href={site.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+          </div>
+        </div>
+      </aside>
+    </section>
+  </div>
+
+  <!-- ============ THE WIRE (skills ticker) ============ -->
+  <div class="wire" aria-label="Skills">
+    <span class="wire-tag">The Wire</span>
+    <div class="wire-track">
+      <ul>
+        {wire.map((w) => <li>{w}</li>)}
+      </ul>
+      <ul aria-hidden="true">
+        {wire.map((w) => <li>{w}</li>)}
+      </ul>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <!-- ============ PROJECTS DESK ============ -->
+    <div class="section-head">
+      <h2>From the Projects Desk</h2>
+      <a href="/projects/">All projects →</a>
+    </div>
+    <section class="desk">
+      <div class="desk-lead">{lead && <StoryCard project={lead} size="lead" eager />}</div>
+      <div class="desk-side">
+        {side.map((p) => <StoryCard project={p} size="side" />)}
+      </div>
+    </section>
+    {
+      briefs.length > 0 && (
+        <section class="briefs">
+          <p class="label briefs-label">Also in the archive</p>
+          <div class="briefs-grid">
+            {briefs.map((p) => (
+              <StoryCard project={p} size="brief" />
+            ))}
+          </div>
+        </section>
+      )
+    }
+
+    <!-- ============ CAREER & SCHOOLING ============ -->
+    <div class="section-head">
+      <h2>Career &amp; Schooling</h2>
+      <a href="/experience/">The full record →</a>
+    </div>
+    <section class="record">
+      <div class="col">
+        <h3 class="col-head">Experience</h3>
+        {
+          experience.map((e) => (
+            <article class="clip reveal">
+              <p class="label">{e.data.period}</p>
+              <h4>{e.data.role}</h4>
+              <p class="org">{e.data.organization}</p>
+              <p class="clip-text">
+                <span class="dateline">{e.data.dateline} —</span> {e.data.summary}
+              </p>
+            </article>
+          ))
+        }
+        <a class="more" href="/experience/">Read the experience pages →</a>
+      </div>
+      <div class="col">
+        <h3 class="col-head">Education</h3>
+        {
+          education.map((e) => (
+            <article class="clip reveal">
+              <p class="label">{e.data.period}</p>
+              <h4>{e.data.credential}</h4>
+              <p class="org">{e.data.school}</p>
+            </article>
+          ))
+        }
+        <a class="more" href="/education/">Read the education pages →</a>
+      </div>
+      <div class="col numbers">
+        <h3 class="col-head">By the Numbers</h3>
+        {
+          numbers.map((n) => (
+            <div class="num reveal">
+              <span class="num-value">{n.value}</span>
+              <span class="num-label">{n.label}</span>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- ============ CLASSIFIEDS ============ -->
+    <div class="section-head" id="contact">
+      <h2>Classifieds</h2>
+      <span class="label">Replies welcome</span>
+    </div>
+    <section class="classifieds">
+      <article class="ad reveal">
+        <h3>Engineer Available</h3>
+        <p>
+          I graduate with a <b>B.S. in Electrical Engineering in June 2027</b> and am looking for an internship or a full-time
+          role in hardware, mechatronics or systems integration. Analog design, prototyping, field installation and client work.
+          French and English. Open to relocating.
+        </p>
+        <a class="btn" href={`mailto:${site.email}?subject=Opportunity`}>Reply by email</a>
+      </article>
+      <article class="ad reveal">
+        <h3>Collaborators &amp; Investors</h3>
+        <p>
+          Working on something with motors, sensors and a real market? I would be glad to meet founders, engineers and investors,
+          now or for a venture of my own later on.
+        </p>
+        <a class="btn ghost" href={site.linkedin} target="_blank" rel="noopener">Connect on LinkedIn</a>
+      </article>
+      <article class="ad reveal">
+        <h3>Fighters Wanted</h3>
+        <p>
+          Muay Thai and kickboxing athletes and coaches: my capstone team is building a robot that holds the pads for solo
+          training. Your feedback, and later your test sessions, would help a lot.
+        </p>
+        <a class="btn ghost" href="/projects/pad-holder-robot/">Read about the robot</a>
+      </article>
+    </section>
+  </div>
+</Base>
+
+<style>
+  /* ----- above the fold ----- */
+  .above-fold {
+    display: grid;
+    grid-template-columns: minmax(0, 8fr) minmax(0, 3.4fr);
+    gap: 2.2rem;
+    padding-top: 1.6rem;
+  }
+  .lead-head {
+    font-size: clamp(1.8rem, 3.4vw, 2.7rem);
+  }
+  .lead-story .dek {
+    max-width: 56rem;
+    margin: 0 0 1.4rem;
+    font-size: 1.15rem;
+  }
+  .lead-body {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    gap: 1.6rem;
+    border-top: 1px solid var(--rule);
+    padding-top: 1.2rem;
+  }
+  .portrait img {
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: 50% 20%;
+  }
+  .columns {
+    columns: 2 15rem;
+    column-gap: 1.6rem;
+    column-rule: 1px solid var(--rule-soft);
+    font-size: 1.04rem;
+    hyphens: auto;
+    text-align: justify;
+  }
+  .columns p {
+    margin: 0 0 0.8rem;
+  }
+  .cont {
+    font-style: italic;
+  }
+  .rail {
+    border-left: 1px solid var(--rule);
+    padding-left: 1.6rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+  }
+  .box-head {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    border-top: 3px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    padding: 0.35rem 0;
+    margin: 0 0 0.8rem;
+  }
+  .toc {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .toc a {
+    display: flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    text-decoration: none;
+    padding: 0.3rem 0;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.1rem;
+  }
+  .toc .dots {
+    flex: 1;
+    border-bottom: 1px dotted var(--muted);
+    transform: translateY(-0.25em);
+  }
+  .toc span:last-child {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 400;
+  }
+  .glance {
+    margin: 0;
+    font-size: 0.95rem;
+  }
+  .glance dt {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 0.6rem;
+  }
+  .glance dd {
+    margin: 0.1rem 0 0;
+    line-height: 1.4;
+  }
+  .cta {
+    display: flex;
+    gap: 0.6rem;
+    margin-top: 1.2rem;
+    flex-wrap: wrap;
+  }
+
+  /* ----- wire ticker ----- */
+  .wire {
+    margin-top: 2.6rem;
+    background: var(--ink);
+    color: var(--paper);
+    display: flex;
+    align-items: stretch;
+    overflow: hidden;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    letter-spacing: 0.06em;
+  }
+  .wire-tag {
+    background: var(--accent);
+    padding: 0.7rem 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    font-weight: 600;
+    white-space: nowrap;
+    z-index: 1;
+  }
+  .wire-track {
+    display: flex;
+    overflow: hidden;
+    mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+  }
+  .wire-track ul {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    flex-shrink: 0;
+    animation: ticker 60s linear infinite;
+  }
+  .wire:hover ul {
+    animation-play-state: paused;
+  }
+  .wire-track li {
+    padding: 0.7rem 1.4rem;
+    white-space: nowrap;
+  }
+  .wire-track li::after {
+    content: '◆';
+    margin-left: 2.8rem;
+    color: var(--accent);
+    font-size: 0.6rem;
+    vertical-align: middle;
+  }
+  @keyframes ticker {
+    to {
+      transform: translateX(-100%);
+    }
+  }
+
+  /* ----- projects desk ----- */
+  .desk {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 2rem;
+  }
+  .desk-side {
+    border-left: 1px solid var(--rule);
+    padding-left: 2rem;
+    display: grid;
+    gap: 2rem;
+  }
+  .briefs {
+    margin-top: 2.2rem;
+    border-top: 1px solid var(--rule);
+    padding-top: 1rem;
+  }
+  .briefs-label {
+    margin: 0 0 0.8rem;
+  }
+  .briefs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: 2rem;
+  }
+
+  /* ----- career & schooling ----- */
+  .record {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .record .col {
+    padding: 0 1.6rem;
+    border-left: 1px solid var(--rule);
+  }
+  .record .col:first-child {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .record .col:last-child {
+    padding-right: 0;
+  }
+  .col-head {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 700;
+    font-size: 1.35rem;
+    margin: 0 0 0.6rem;
+  }
+  .clip {
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--rule-soft);
+  }
+  .clip h4 {
+    font-family: var(--font-display);
+    font-size: 1.12rem;
+    line-height: 1.2;
+    margin: 0.2rem 0 0.1rem;
+  }
+  .clip .label {
+    margin: 0;
+  }
+  .org {
+    margin: 0;
+    font-style: italic;
+    color: var(--ink-2);
+  }
+  .clip-text {
+    font-size: 0.95rem;
+    line-height: 1.45;
+    margin: 0.35rem 0 0;
+  }
+  .dateline {
+    font-variant: small-caps;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+  .more {
+    display: inline-block;
+    margin-top: 0.8rem;
+    font-style: italic;
+  }
+  .num {
+    display: flex;
+    flex-direction: column;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--rule-soft);
+  }
+  .num-value {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 2.5rem;
+    line-height: 1;
+  }
+  .num-label {
+    font-size: 0.92rem;
+    color: var(--ink-2);
+    line-height: 1.4;
+  }
+
+  /* ----- classifieds ----- */
+  .classifieds {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.4rem;
+  }
+  .ad {
+    border: 1px solid var(--ink);
+    outline: 1px solid var(--ink);
+    outline-offset: 4px;
+    padding: 1.2rem 1.2rem 1.4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    margin: 5px;
+  }
+  .ad h3 {
+    font-family: var(--font-display);
+    font-weight: 900;
+    text-transform: uppercase;
+    font-size: 1.3rem;
+    letter-spacing: 0.02em;
+    text-align: center;
+    margin: 0;
+    border-bottom: 1px solid var(--ink);
+    padding-bottom: 0.5rem;
+  }
+  .ad p {
+    margin: 0;
+    font-size: 1rem;
+    flex: 1;
+  }
+  .ad .btn {
+    align-self: flex-start;
+  }
+
+  /* ----- responsive ----- */
+  @media (max-width: 1000px) {
+    .above-fold {
+      grid-template-columns: 1fr;
+    }
+    .rail {
+      border-left: 0;
+      padding-left: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .desk {
+      grid-template-columns: 1fr;
+    }
+    .desk-side {
+      border-left: 0;
+      padding-left: 0;
+      grid-template-columns: 1fr 1fr;
+    }
+    .record,
+    .classifieds {
+      grid-template-columns: 1fr;
+    }
+    .record .col {
+      border-left: 0;
+      padding: 0 0 1.5rem;
+    }
+  }
+  @media (max-width: 700px) {
+    .lead-body,
+    .rail,
+    .desk-side {
+      grid-template-columns: 1fr;
+    }
+    .columns {
+      text-align: left;
+    }
+  }
+</style>

@@ -1,0 +1,203 @@
+---
+import { site } from '../data/site';
+
+interface Props {
+  full?: boolean;
+}
+const { full = false } = Astro.props;
+
+const today = new Date().toLocaleDateString('en-US', {
+  weekday: 'long',
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+  timeZone: 'America/Los_Angeles',
+});
+
+const nav = [
+  { href: '/', label: 'Front Page' },
+  { href: '/projects/', label: 'Projects' },
+  { href: '/experience/', label: 'Experience' },
+  { href: '/education/', label: 'Education' },
+  { href: '/profile/', label: 'Profile' },
+  { href: '/#contact', label: 'Contact' },
+];
+const path = Astro.url.pathname;
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href.replace('/#contact', '#')));
+---
+
+<header class:list={['masthead', { full }]}>
+  <div class="wrap">
+    {
+      full ? (
+        <>
+          <div class="ear-row">
+            <span>{site.volume} · {site.issue}</span>
+            <span class="date">{today}</span>
+            <span>{site.city}</span>
+          </div>
+          <hr class="rule" />
+          <p class="paper-name">{site.paper}</p>
+          <h1 class="nameplate" aria-label={site.name}>
+            {site.name.split(' ').map((w, i) => (
+              <span class="word" style={`--i:${i}`}>{w}</span>
+            ))}
+          </h1>
+          <p class="motto">{site.motto}</p>
+          <hr class="rule-double" />
+        </>
+      ) : (
+        <div class="compact">
+          <a class="compact-name" href="/">
+            <span class="paper-name small">{site.paper}</span>
+            <span class="nameplate-sm">{site.name}</span>
+          </a>
+          <span class="label date-sm">{today}</span>
+        </div>
+      )
+    }
+    <nav aria-label="Sections">
+      <ul>
+        {
+          nav.map((n) => (
+            <li>
+              <a href={n.href} aria-current={isActive(n.href) ? 'page' : undefined}>
+                {n.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <hr class="rule" />
+  </div>
+</header>
+
+<style>
+  .masthead {
+    padding-top: 0.9rem;
+  }
+  .ear-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding-bottom: 0.5rem;
+  }
+  .paper-name {
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.4em;
+    font-size: 0.75rem;
+    text-align: center;
+    margin: 0.9rem 0 0.25rem;
+  }
+  .nameplate {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: clamp(1.9rem, 3.6vw, 3rem);
+    line-height: 1.05;
+    letter-spacing: 0;
+    text-align: center;
+    margin: 0.1rem 0 0.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    column-gap: 0.25em;
+  }
+  .word {
+    display: inline-block;
+    animation: ink-in 0.7s ease-out both;
+    animation-delay: calc(var(--i) * 0.08s);
+  }
+  @keyframes ink-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.15em);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .motto {
+    text-align: center;
+    font-style: italic;
+    font-size: 0.98rem;
+    margin: 0 0 0.8rem;
+    color: var(--ink-2);
+  }
+
+  .compact {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 1rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 3px solid var(--rule);
+  }
+  .compact-name {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+  }
+  .paper-name.small {
+    margin: 0;
+    text-align: left;
+    letter-spacing: 0.3em;
+    font-size: 0.65rem;
+  }
+  .nameplate-sm {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: clamp(1.35rem, 2.6vw, 1.9rem);
+    line-height: 1.1;
+  }
+
+  nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0.55rem 0;
+    display: flex;
+    justify-content: center;
+    gap: clamp(0.9rem, 3vw, 2.4rem);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .masthead:not(.full) nav ul {
+    justify-content: flex-start;
+  }
+  nav a {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    white-space: nowrap;
+    padding: 0.2rem 0;
+    border-bottom: 2px solid transparent;
+  }
+  nav a:hover,
+  nav a[aria-current='page'] {
+    border-bottom-color: var(--accent);
+    color: var(--ink);
+  }
+
+  @media (max-width: 700px) {
+    .ear-row span:not(.date) {
+      display: none;
+    }
+    .ear-row {
+      justify-content: center;
+    }
+    .date-sm {
+      display: none;
+    }
+    nav ul {
+      justify-content: flex-start;
+    }
+  }
+</style>

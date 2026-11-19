@@ -1,0 +1,83 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import RecordEntry from '../components/RecordEntry.astro';
+import { site } from '../data/site';
+
+const entries = (await getCollection('experience')).sort((a, b) => +b.data.sortDate - +a.data.sortDate);
+const rendered = await Promise.all(entries.map(async (e) => ({ e, Content: (await render(e)).Content })));
+const allSkills = [...new Set(entries.flatMap((e) => e.data.skills))];
+---
+
+<Base title="Experience" description="Experience of Corentin Lelion Ferlet: IT consulting in Côte d’Ivoire, technician work in France, the UCSC Rocket Team and the UCSC Muay Thai club.">
+  <div class="wrap">
+    <header class="page-head">
+      <p class="kicker">Section C · The Record</p>
+      <h1 class="headline">Experience</h1>
+      <p class="dek">
+        Jobs, teams and clubs in three countries. What I did in each one, and the skills I took away from it.
+      </p>
+    </header>
+
+    <div class="intro-bar">
+      <span class="label">{entries.length} entries · newest first</span>
+      <a class="btn ghost" href={site.linkedin} target="_blank" rel="noopener">Also on LinkedIn ↗</a>
+    </div>
+
+    {
+      rendered.map(({ e, Content }) => (
+        <RecordEntry
+          period={e.data.period}
+          dateline={e.data.dateline}
+          title={e.data.role}
+          org={e.data.organization}
+          summary={e.data.summary}
+          tag={e.data.kind}
+          chipsLabel="Skills gained"
+          chips={e.data.skills}
+          link={e.data.project ? { href: `/projects/${e.data.project}/`, label: 'Read the project story' } : undefined}
+        >
+          <Content />
+        </RecordEntry>
+      ))
+    }
+
+    <section class="skills-box reveal">
+      <h2 class="label">Index of skills</h2>
+      <p>{allSkills.join(' · ')}</p>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .page-head {
+    padding: 2.2rem 0 1rem;
+    max-width: 60rem;
+  }
+  .page-head .headline {
+    font-size: clamp(2.6rem, 7vw, 5rem);
+  }
+  .intro-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    border-top: 4px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    padding: 0.6rem 0;
+  }
+  .skills-box {
+    margin-top: 3rem;
+    border: 1px solid var(--ink);
+    padding: 1.2rem 1.4rem;
+    background: var(--paper-2);
+  }
+  .skills-box h2 {
+    margin: 0 0 0.5rem;
+  }
+  .skills-box p {
+    margin: 0;
+    line-height: 1.8;
+  }
+</style>

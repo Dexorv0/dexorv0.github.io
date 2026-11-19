@@ -1,0 +1,109 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  size?: 'lead' | 'side' | 'normal' | 'brief';
+  eager?: boolean;
+}
+const { project, size = 'normal', eager = false } = Astro.props;
+const p = project.data;
+const href = `/projects/${project.id}/`;
+---
+
+<article class:list={['story', size, 'reveal']} data-disciplines={p.disciplines.join(',')}>
+  {
+    size !== 'brief' && (
+      <a href={href} class="pic newsprint" tabindex="-1" aria-hidden="true">
+        <Image
+          src={p.cover}
+          alt=""
+          widths={size === 'lead' ? [600, 900, 1300] : [400, 700]}
+          sizes={size === 'lead' ? '(max-width: 900px) 100vw, 760px' : '(max-width: 700px) 100vw, 400px'}
+          loading={eager ? 'eager' : 'lazy'}
+        />
+      </a>
+    )
+  }
+  <div class="text">
+    <div class="meta">
+      <span class="kicker">{p.kicker}</span>
+      <span class="status" data-status={p.status}>{p.status}</span>
+    </div>
+    <h3 class="headline"><a href={href}>{p.title}</a></h3>
+    {size === 'lead' && <p class="summary dek-line">{p.dek}</p>}
+    <p class="summary">{p.summary}</p>
+    <p class="label">{p.period} · {p.role}</p>
+  </div>
+</article>
+
+<style>
+  .story {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .pic {
+    display: block;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    background: var(--paper-2);
+  }
+  .lead .pic {
+    aspect-ratio: 16 / 10;
+  }
+  .pic :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .story:hover .pic :global(img) {
+    transform: scale(1.025);
+  }
+  .meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .headline {
+    font-size: 1.45rem;
+    margin: 0.1rem 0 0.4rem;
+  }
+  .lead .headline {
+    font-size: clamp(1.8rem, 3.6vw, 2.9rem);
+  }
+  .brief .headline {
+    font-size: 1.2rem;
+  }
+  .headline a {
+    text-decoration: none;
+  }
+  .headline a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+  }
+  .summary {
+    margin: 0 0 0.5rem;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--ink-2);
+  }
+  .lead .dek-line {
+    font-size: 1.2rem;
+    font-style: italic;
+  }
+  .side .pic {
+    aspect-ratio: 16 / 9;
+  }
+  .side .summary {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .label {
+    margin: 0;
+  }
+</style>

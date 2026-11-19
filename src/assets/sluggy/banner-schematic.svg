@@ -1,0 +1,526 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 1080" width="1260" height="1080" class="schem" role="img" aria-label="Banner detector schematic"><style>
+/* Layout: a bench build sheet. Narrow reading column for prose, full-width scroll boxes for the schematic, board and hole map. */
+:root{
+  --bg:#f2f3ee; --paper:#fbfbf8; --ink:#1d2320; --muted:#5d665f; --line:#cfd3c9;
+  --accent:#a8541f; --accent-soft:#f3e1d3;
+  --pcb:#e3d6b5; --pcbhole:#7c6a45; --strip:#d6c69c; --chip:#2b2f2c; --chiptxt:#f2f3ee;
+  --r3v3:#c0392b; --rgnd:#2f5f9e; --rvref:#c7860c;
+  --kres:#c9a46a; --kcap:#4f8fa6; --kecap:#3b4f86; --kdio:#444; --kled:#c0392b; --kwire:#2e8b57; --kmisc:#7a6aa8;
+  --hl:#ff7a00;
+  --display:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 var(--body);margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding-block:28px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:40px}
+header{display:grid;gap:10px}
+.eyebrow{font:600 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+h1{font:700 clamp(30px,5vw,46px)/1.05 var(--display);margin:0;text-wrap:balance;letter-spacing:-.01em}
+h2{font:700 24px/1.15 var(--display);margin:0 0 12px;text-wrap:balance}
+h3{font:600 15px/1.3 var(--body);margin:0}
+p{margin:0;max-width:68ch}
+.lede{font-size:17px;color:var(--muted);max-width:70ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip-tag{font:500 12.5px/1 var(--mono);padding:7px 10px;border:1px solid var(--line);border-radius:999px;background:var(--paper)}
+section{display:grid;gap:14px;min-width:0}
+.verdict{background:var(--accent-soft);border-radius:10px;padding:18px 20px;display:grid;gap:8px}
+.verdict b{color:var(--accent)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;gap:6px;min-width:0}
+.card .k{font:600 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.card .v{font:600 15px/1.3 var(--mono)}
+.scroll{overflow-x:auto;background:var(--paper);border:1px solid var(--line);border-radius:10px;min-width:0}
+.schem{display:block;min-width:1040px;width:100%;height:auto}
+.boardwrap{display:grid;grid-template-columns:minmax(0,auto) minmax(260px,1fr);gap:20px;align-items:start}
+@media (max-width:900px){.boardwrap{grid-template-columns:1fr}}
+.board{display:block;width:560px;max-width:none;height:auto}
+.legend{display:grid;gap:10px;font-size:14px}
+.legend ul{margin:0;padding-left:18px;display:grid;gap:6px}
+.sw3{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
+table{border-collapse:collapse;font-size:13px;width:100%}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+thead th{font:600 11px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);position:sticky;top:0;background:var(--paper)}
+.mono{font-family:var(--mono);font-size:12.5px}
+.holes{min-width:1100px;font-variant-numeric:tabular-nums}
+.holes th:first-child{font:600 13px var(--mono);color:var(--ink)}
+.holes td.hc{font:12px/1.25 var(--mono);min-width:64px;border-left:1px solid var(--line)}
+.holes td.hc b{display:block}
+.holes td.hc .pl{color:var(--muted);font-size:11px}
+.holes td.empty{background:transparent}
+.holes td.gap,.holes th.gap{width:14px;background:var(--bg);border-bottom:none}
+.holes td.net{font:600 12px var(--mono);color:var(--accent);white-space:nowrap}
+.holes td.rl{font:11.5px var(--mono);color:var(--muted);white-space:nowrap}
+.holes tbody tr:nth-child(odd){background:color-mix(in srgb,var(--bg) 45%,transparent)}
+.k-res{box-shadow:inset 3px 0 0 var(--kres)} .k-cap{box-shadow:inset 3px 0 0 var(--kcap)} .k-ecap{box-shadow:inset 3px 0 0 var(--kecap)}
+.k-dio{box-shadow:inset 3px 0 0 var(--kdio)} .k-led{box-shadow:inset 3px 0 0 var(--kled)} .k-wire{box-shadow:inset 3px 0 0 var(--kwire)}
+.k-chip,.k-reg,.k-tb,.k-pot,.k-hdr{box-shadow:inset 3px 0 0 var(--kmisc)}
+.bom td:first-child{white-space:nowrap}
+ol.steps{margin:0;padding-left:22px;display:grid;gap:12px;max-width:80ch}
+ol.steps li::marker{font:600 14px var(--mono);color:var(--accent)}
+.note{font-size:13.5px;color:var(--muted)}
+.warn{border-left:3px solid var(--r3v3);padding:8px 12px;background:var(--paper);border-radius:0 8px 8px 0;max-width:80ch}
+code{font:13px var(--mono);background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+/* svg: schematic */
+.schem .sw{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round}
+.schem .sc{fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.schem .sfill{fill:var(--ink);stroke:var(--ink)}
+.schem .sop{fill:var(--paper);stroke:var(--ink);stroke-width:1.8}
+.schem .scomp{fill:var(--accent-soft);stroke:var(--ink);stroke-width:1.8}
+.schem .sdot{fill:var(--ink)}
+.schem .sterm{fill:var(--paper);stroke:var(--ink);stroke-width:1.8}
+.schem .svref{fill:var(--rvref);stroke:none}
+.schem .sbox{fill:none;stroke:var(--line);stroke-width:1.2;stroke-dasharray:4 4}
+.schem text{fill:var(--ink)}
+.schem .sbt{font:600 11px var(--mono);letter-spacing:.1em;fill:var(--muted)}
+.schem .sref{font:600 12px var(--mono)}
+.schem .sval{font:12px var(--mono);fill:var(--muted)}
+.schem .ssmall{font:12px var(--body);fill:var(--muted)}
+.schem .ssign{font:700 14px var(--mono)}
+.schem .snet{font:600 12px var(--mono);fill:var(--accent)}
+.schem .vrefc{fill:var(--rvref)} .schem .v33c{fill:var(--r3v3)}
+/* svg: board */
+.board .pcb{fill:var(--pcb)}
+.board .strip{fill:var(--strip);opacity:.55}
+.board .hole{fill:var(--pcbhole)}
+.board .rail{opacity:.28}
+.board .r3v3{fill:var(--r3v3)} .board .rgnd{fill:var(--rgnd)} .board .rvref{fill:var(--rvref)}
+.board .railtxt{font:600 10px var(--mono)}
+.board .r3v3t{fill:var(--r3v3)} .board .rgndt{fill:var(--rgnd)} .board .rvreft{fill:var(--rvref)}
+.board .rownum,.board .colname{font:11px var(--mono);fill:var(--muted)}
+.board .chip{fill:var(--chip)} .board .notch{fill:var(--pcb)} .board .pin1{fill:var(--chiptxt)}
+.board .chiptxt{font:700 13px var(--mono);fill:var(--chiptxt)} .board .chipsub{font:10px var(--mono);fill:var(--chiptxt);opacity:.8}
+.board .pinpad{fill:#b9b9b9}
+.board .lead{stroke:#8a8a8a;stroke-width:1.6}
+.board .pad,.board .wend{fill:var(--ink)}
+.board .wire{fill:none;stroke:var(--kwire);stroke-width:2.4;stroke-dasharray:5 3}
+.board .body{stroke:var(--ink);stroke-width:.8}
+.board .k-res .body{fill:var(--kres)} .board .k-cap .body{fill:var(--kcap)} .board .k-ecap .body{fill:var(--kecap)}
+.board .k-dio .body{fill:#3a3a3a} .board .k-led .body{fill:var(--kled)} .board .band{fill:#e6e6e6}
+.board .k-reg .body,.board .k-tb .body,.board .k-pot .body,.board .k-hdr .body{fill:var(--kmisc);opacity:.85}
+.board .ref{font:600 9.5px var(--mono);fill:var(--ink);paint-order:stroke;stroke:var(--pcb);stroke-width:3px}
+.board .plus{font:700 11px var(--mono);fill:var(--ink)}
+.board .part{cursor:pointer}
+.board .part.hl .body,.board .part.hl .chip{stroke:var(--hl);stroke-width:3}
+.board .part.hl .wire,.board .part.hl .lead{stroke:var(--hl)}
+tr.hl td,td.hl{background:color-mix(in srgb,var(--hl) 22%,transparent)!important}
+[data-ref]:focus-visible{outline:2px solid var(--hl)}
+.board .bwire{stroke:var(--hl);stroke-width:3.5;stroke-dasharray:4 3}
+.board .bwtxt{font:600 9px var(--mono);fill:var(--hl)}
+.k-bwire{box-shadow:inset 3px 0 0 var(--kmisc)}
+
+svg{background:#fff}</style><rect x="10" y="10" width="560" height="200" rx="8" class="sbox"/>
+<text x="20" y="28" class="sbt" text-anchor="start">POWER  6-10 V in, 3.3 V out</text>
+<rect x="570" y="10" width="430" height="200" rx="8" class="sbox"/>
+<text x="580" y="28" class="sbt" text-anchor="start">SPLIT RAIL  VREF = 1.65 V, buffered</text>
+<rect x="1010" y="10" width="240" height="200" rx="8" class="sbox"/>
+<text x="1020" y="28" class="sbt" text-anchor="start">CHIP SUPPLY</text>
+<rect x="10" y="225" width="1240" height="575" rx="8" class="sbox"/>
+<text x="20" y="243" class="sbt" text-anchor="start">ANALOG CHAIN  phototransistor > gain > two band-passes in parallel > sum > peak detector</text>
+<rect x="10" y="815" width="1240" height="255" rx="8" class="sbox"/>
+<text x="20" y="833" class="sbt" text-anchor="start">DECISION  op-amp Schmitt trigger > Uno32 + LED</text>
+<text x="40" y="75" class="sref" text-anchor="start">TB1</text>
+<text x="40" y="88" class="sval" text-anchor="start">screw term.</text>
+<circle cx="60" cy="110" r="5" class="sterm"/><circle cx="60" cy="160" r="5" class="sterm"/>
+<text x="48" y="114" class="ssign" text-anchor="end">+</text>
+<text x="48" y="164" class="ssign" text-anchor="end">-</text>
+<polyline points="65,110 110,110" class="sw"/>
+<polyline points="110,110 142.0,110" class="sc"/>
+<polyline points="158.0,110 190,110" class="sc"/>
+<path d="M142.0 102 L142.0 118 L158.0 110 Z" class="sfill"/>
+<polyline points="158.0,102 158.0,118" class="sc"/>
+<text x="150.0" y="92" class="sref" text-anchor="middle">D1</text>
+<text x="150.0" y="105" class="sval" text-anchor="middle">1N4006</text>
+<polyline points="190,110 260,110" class="sw"/>
+<circle cx="225" cy="110" r="3.2" class="sdot"/>
+<text x="200" y="100" class="snet" text-anchor="start">VIN_P</text>
+<polyline points="225,110 225,136.0" class="sc"/>
+<polyline points="225,144.0 225,170" class="sc"/>
+<polyline points="214,136.0 236,136.0" class="sc"/>
+<path d="M214 147.0 Q225 141.0 236 147.0" class="sc"/>
+<text x="209" y="133.0" class="sval" text-anchor="middle">+</text>
+<text x="210" y="137.0" class="sref" text-anchor="end">C1</text>
+<text x="210" y="150.0" class="sval" text-anchor="end">10 uF</text>
+<polyline points="225,170 225,178" class="sw"/>
+<polyline points="215,178 235,178" class="sw"/>
+<polyline points="219,182 231,182" class="sw"/>
+<polyline points="223,186 227,186" class="sw"/>
+<rect x="260" y="92" width="90" height="44" rx="4" class="sop"/>
+<text x="305" y="112" class="sref" text-anchor="middle">U1</text>
+<text x="305" y="126" class="sval" text-anchor="middle">LP2950-33</text>
+<text x="266" y="106" class="ssmall" text-anchor="start">IN</text>
+<text x="344" y="106" class="ssmall" text-anchor="end">OUT</text>
+<text x="305" y="147" class="ssmall" text-anchor="middle">GND</text>
+<polyline points="350,110 500,110" class="sw"/>
+<polyline points="305,136 305,170" class="sw"/>
+<polyline points="305,170 305,178" class="sw"/>
+<polyline points="295,178 315,178" class="sw"/>
+<polyline points="299,182 311,182" class="sw"/>
+<polyline points="303,186 307,186" class="sw"/>
+<circle cx="390" cy="110" r="3.2" class="sdot"/>
+<polyline points="390,110 390,136.0" class="sc"/>
+<polyline points="390,144.0 390,170" class="sc"/>
+<polyline points="379,136.0 401,136.0" class="sc"/>
+<path d="M379 147.0 Q390 141.0 401 147.0" class="sc"/>
+<text x="374" y="133.0" class="sval" text-anchor="middle">+</text>
+<text x="405" y="137.0" class="sref" text-anchor="start">C2</text>
+<text x="405" y="150.0" class="sval" text-anchor="start">10 uF</text>
+<polyline points="390,170 390,178" class="sw"/>
+<polyline points="380,178 400,178" class="sw"/>
+<polyline points="384,182 396,182" class="sw"/>
+<polyline points="388,186 392,186" class="sw"/>
+<circle cx="460" cy="110" r="3.2" class="sdot"/>
+<polyline points="460,110 460,136.0" class="sc"/>
+<polyline points="460,144.0 460,170" class="sc"/>
+<polyline points="449,136.0 471,136.0" class="sc"/>
+<polyline points="449,144.0 471,144.0" class="sc"/>
+<text x="475" y="137.0" class="sref" text-anchor="start">C3</text>
+<text x="475" y="150.0" class="sval" text-anchor="start">0.1 uF</text>
+<polyline points="460,170 460,178" class="sw"/>
+<polyline points="450,178 470,178" class="sw"/>
+<polyline points="454,182 466,182" class="sw"/>
+<polyline points="458,186 462,186" class="sw"/>
+<polyline points="65,160 80,160 80,170" class="sw"/>
+<polyline points="80,170 80,178" class="sw"/>
+<polyline points="70,178 90,178" class="sw"/>
+<polyline points="74,182 86,182" class="sw"/>
+<polyline points="78,186 82,186" class="sw"/>
+<polyline points="501,110 519,110" class="sw"/>
+<text x="510" y="104" class="snet v33c" text-anchor="middle">+3V3</text>
+<polyline points="500,110 510,110" class="sw"/>
+<polyline points="591,50 609,50" class="sw"/>
+<text x="600" y="44" class="snet v33c" text-anchor="middle">+3V3</text>
+<polyline points="600,50 600,62.0 594,64.16666666666667 606,68.5 594,72.83333333333333 606,77.16666666666667 594,81.5 606,85.83333333333333 600,88.0 600,100" class="sc"/>
+<text x="589" y="72.0" class="sref" text-anchor="end">R1</text>
+<text x="589" y="85.0" class="sval" text-anchor="end">10 k</text>
+<circle cx="600" cy="100" r="3.2" class="sdot"/>
+<polyline points="600,100 600,117.0 594,119.16666666666667 606,123.5 594,127.83333333333333 606,132.16666666666666 594,136.5 606,140.83333333333334 600,143.0 600,160" class="sc"/>
+<text x="589" y="127.0" class="sref" text-anchor="end">R2</text>
+<text x="589" y="140.0" class="sval" text-anchor="end">10 k</text>
+<polyline points="600,160 600,168" class="sw"/>
+<polyline points="590,168 610,168" class="sw"/>
+<polyline points="594,172 606,172" class="sw"/>
+<polyline points="598,176 602,176" class="sw"/>
+<polyline points="600,100 640,100" class="sw"/>
+<circle cx="640" cy="100" r="3.2" class="sdot"/>
+<polyline points="640,100 640,126.0" class="sc"/>
+<polyline points="640,134.0 640,160" class="sc"/>
+<polyline points="629,126.0 651,126.0" class="sc"/>
+<path d="M629 137.0 Q640 131.0 651 137.0" class="sc"/>
+<text x="624" y="123.0" class="sval" text-anchor="middle">+</text>
+<text x="655" y="127.0" class="sref" text-anchor="start">C4</text>
+<text x="655" y="140.0" class="sval" text-anchor="start">10 uF</text>
+<polyline points="640,160 640,168" class="sw"/>
+<polyline points="630,168 650,168" class="sw"/>
+<polyline points="634,172 646,172" class="sw"/>
+<polyline points="638,176 642,176" class="sw"/>
+<text x="606" y="92" class="snet" text-anchor="start">VDIV</text>
+<polyline points="640,100 712,100" class="sw"/>
+<path d="M712 80 L712 148 L776 114 Z" class="sop"/>
+<text x="718" y="104" class="ssign" text-anchor="start">+</text>
+<text x="718" y="134" class="ssign" text-anchor="start">-</text>
+<text x="730" y="118" class="sref" text-anchor="start">U2A</text>
+<text x="718" y="162" class="sval" text-anchor="start"></text>
+<polyline points="712,128 702,128 702,160 786,160 786,114" class="sw"/>
+<circle cx="786" cy="114" r="3.2" class="sdot"/>
+<polyline points="776,114 800,114" class="sw"/>
+<polyline points="800,114 812.0,114 814.1666666666666,108 818.5,120 822.8333333333334,108 827.1666666666666,120 831.5,108 835.8333333333334,120 838.0,114 850,114" class="sc"/>
+<text x="825.0" y="92" class="sref" text-anchor="middle">R21</text>
+<text x="825.0" y="105" class="sval" text-anchor="middle">47</text>
+<polyline points="850,114 950,114" class="sw"/>
+<circle cx="870" cy="114" r="3.2" class="sdot"/>
+<polyline points="870,114 870,132.0" class="sc"/>
+<polyline points="870,140.0 870,158" class="sc"/>
+<polyline points="859,132.0 881,132.0" class="sc"/>
+<path d="M859 143.0 Q870 137.0 881 143.0" class="sc"/>
+<text x="854" y="129.0" class="sval" text-anchor="middle">+</text>
+<text x="855" y="133.0" class="sref" text-anchor="end">C14</text>
+<text x="855" y="146.0" class="sval" text-anchor="end">10 uF</text>
+<polyline points="870,158 870,166" class="sw"/>
+<polyline points="860,166 880,166" class="sw"/>
+<polyline points="864,170 876,170" class="sw"/>
+<polyline points="868,174 872,174" class="sw"/>
+<circle cx="930" cy="114" r="3.2" class="sdot"/>
+<polyline points="930,114 930,132.0" class="sc"/>
+<polyline points="930,140.0 930,158" class="sc"/>
+<polyline points="919,132.0 941,132.0" class="sc"/>
+<polyline points="919,140.0 941,140.0" class="sc"/>
+<text x="945" y="133.0" class="sref" text-anchor="start">C5</text>
+<text x="945" y="146.0" class="sval" text-anchor="start">0.1 uF</text>
+<polyline points="930,158 930,166" class="sw"/>
+<polyline points="920,166 940,166" class="sw"/>
+<polyline points="924,170 936,170" class="sw"/>
+<polyline points="928,174 932,174" class="sw"/>
+<path d="M955 110 L969 110 L962 119 Z" class="svref"/>
+<text x="972" y="120" class="snet vrefc" text-anchor="start">VREF</text>
+<polyline points="950,114 962,114" class="sw"/>
+<text x="690" y="193" class="ssmall" text-anchor="start">U2A copies VDIV onto the VREF rail. R21 keeps it</text>
+<text x="690" y="206" class="ssmall" text-anchor="start">stable while it drives C14.</text>
+<text x="1022" y="46" class="ssmall" text-anchor="start">Pin 4 +3V3, pin 11 GND.</text>
+<text x="1022" y="65" class="ssmall" text-anchor="start">C6 (U2), C7 (U3): 0.1 uF.</text>
+<text x="1022" y="84" class="ssmall" text-anchor="start">U2A VREF buffer</text>
+<text x="1022" y="103" class="ssmall" text-anchor="start">U2C 2.5 kHz, U2D gain</text>
+<text x="1022" y="122" class="ssmall" text-anchor="start">U3B Schmitt, U3C peak det.</text>
+<text x="1022" y="141" class="ssmall" text-anchor="start">U3D 1.5 kHz</text>
+<text x="1022" y="160" class="ssmall" text-anchor="start">U2B, U3A unused: + to GND,</text>
+<text x="1022" y="179" class="ssmall" text-anchor="start">- tied to its own output.</text>
+<circle cx="82" cy="440" r="24" class="sop"/>
+<polyline points="72,425 72,455" class="sc"/>
+<polyline points="72,433 90,420 90,380" class="sc"/>
+<polyline points="72,447 90,460 90,476" class="sc"/>
+<path d="M90 460 l-9 -1 l4 -6 Z" class="sfill"/>
+<path d="M38 408 l20 10 m-6 -1 l6 1 l-3 -5" class="sc"/>
+<path d="M38 422 l20 10 m-6 -1 l6 1 l-3 -5" class="sc"/>
+<polyline points="81,380 99,380" class="sw"/>
+<text x="90" y="374" class="snet v33c" text-anchor="middle">+3V3</text>
+<text x="98" y="404" class="ssmall" text-anchor="start">C</text>
+<text x="20" y="368" class="sref" text-anchor="start">Q1</text>
+<text x="20" y="381" class="sval" text-anchor="start">LTR-301</text>
+<text x="20" y="648" class="ssmall" text-anchor="start">Q1 on a short twisted</text>
+<text x="20" y="662" class="ssmall" text-anchor="start">pair to J1 (C, E),</text>
+<text x="20" y="676" class="ssmall" text-anchor="start">in a 1-2 in black tube</text>
+<polyline points="90,476 130,476" class="sw"/>
+<circle cx="90" cy="476" r="3.2" class="sdot"/>
+<polyline points="90,476 90,525.0 84,527.1666666666666 96,531.5 84,535.8333333333334 96,540.1666666666666 84,544.5 96,548.8333333333334 90,551.0 90,600" class="sc"/>
+<text x="101" y="535.0" class="sref" text-anchor="start">R3</text>
+<text x="101" y="548.0" class="sval" text-anchor="start">10 k (RL)</text>
+<polyline points="90,600 90,608" class="sw"/>
+<polyline points="80,608 100,608" class="sw"/>
+<polyline points="84,612 96,612" class="sw"/>
+<polyline points="88,616 92,616" class="sw"/>
+<text x="96" y="470" class="snet" text-anchor="start">PH</text>
+<polyline points="130,476 156.0,476" class="sc"/>
+<polyline points="164.0,476 190,476" class="sc"/>
+<polyline points="156.0,465 156.0,487" class="sc"/>
+<polyline points="164.0,465 164.0,487" class="sc"/>
+<text x="160.0" y="458" class="sref" text-anchor="middle">C8</text>
+<text x="160.0" y="471" class="sval" text-anchor="middle">10 nF</text>
+<polyline points="190,476 250,476" class="sw"/>
+<circle cx="195" cy="476" r="3.2" class="sdot"/>
+<polyline points="195,476 195,490.0 189,492.1666666666667 201,496.5 189,500.8333333333333 201,505.1666666666667 189,509.5 201,513.8333333333334 195,516.0 195,530" class="sc"/>
+<text x="184" y="500.0" class="sref" text-anchor="end">R4</text>
+<text x="184" y="513.0" class="sval" text-anchor="end">100 k</text>
+<path d="M188 530 L202 530 L195 539 Z" class="svref"/>
+<text x="205" y="540" class="snet vrefc" text-anchor="start">VREF</text>
+<path d="M250 456 L250 524 L314 490 Z" class="sop"/>
+<text x="256" y="480" class="ssign" text-anchor="start">+</text>
+<text x="256" y="510" class="ssign" text-anchor="start">-</text>
+<text x="268" y="494" class="sref" text-anchor="start">U2D</text>
+<text x="256" y="538" class="sval" text-anchor="start"></text>
+<polyline points="250,504 240,504 240,536" class="sw"/>
+<circle cx="240" cy="536" r="3.2" class="sdot"/>
+<polyline points="240,536 272.0,536 274.1666666666667,530 278.5,542 282.8333333333333,530 287.1666666666667,542 291.5,530 295.8333333333333,542 298.0,536 330,536" class="sc"/>
+<text x="285.0" y="556" class="sref" text-anchor="middle">R6</text>
+<text x="285.0" y="569" class="sval" text-anchor="middle">100 k</text>
+<polyline points="330,536 330,490" class="sw"/>
+<circle cx="330" cy="490" r="3.2" class="sdot"/>
+<polyline points="240,536 240,560.0 234,562.1666666666666 246,566.5 234,570.8333333333334 246,575.1666666666666 234,579.5 246,583.8333333333334 240,586.0 240,610" class="sc"/>
+<text x="229" y="570.0" class="sref" text-anchor="end">R5</text>
+<text x="229" y="583.0" class="sval" text-anchor="end">10 k</text>
+<path d="M233 610 L247 610 L240 619 Z" class="svref"/>
+<text x="250" y="620" class="snet vrefc" text-anchor="start">VREF</text>
+<text x="282" y="598" class="ssmall" text-anchor="middle">gain 11</text>
+<polyline points="314,490 390,490" class="sw"/>
+<circle cx="390" cy="490" r="3.2" class="sdot"/>
+<text x="336" y="482" class="snet" text-anchor="start">AMP</text>
+<polyline points="390,355 390,595" class="sw"/>
+<polyline points="390,355 420,355" class="sw"/>
+<polyline points="390,595 420,595" class="sw"/>
+<polyline points="420,355 437.0,355 439.1666666666667,349 443.5,361 447.8333333333333,349 452.1666666666667,361 456.5,349 460.8333333333333,361 463.0,355 480,355" class="sc"/>
+<text x="450.0" y="333" class="sref" text-anchor="middle">R7</text>
+<text x="450.0" y="346" class="sval" text-anchor="middle">22 k</text>
+<polyline points="480,355 500,355" class="sw"/>
+<circle cx="500" cy="355" r="3.2" class="sdot"/>
+<polyline points="500,355 500,377.0 494,379.1666666666667 506,383.5 494,387.8333333333333 506,392.1666666666667 494,396.5 506,400.8333333333333 500,403.0 500,425" class="sc"/>
+<text x="489" y="387.0" class="sref" text-anchor="end">R8</text>
+<text x="489" y="400.0" class="sval" text-anchor="end">620 (tune)</text>
+<path d="M493 425 L507 425 L500 434 Z" class="svref"/>
+<text x="510" y="435" class="snet vrefc" text-anchor="start">VREF</text>
+<polyline points="500,355 531.0,355" class="sc"/>
+<polyline points="539.0,355 570,355" class="sc"/>
+<polyline points="531.0,344 531.0,366" class="sc"/>
+<polyline points="539.0,344 539.0,366" class="sc"/>
+<text x="535.0" y="379" class="sref" text-anchor="middle">C10</text>
+<text x="535.0" y="392" class="sval" text-anchor="middle">10 nF</text>
+<polyline points="500,355 500,285" class="sw"/>
+<polyline points="500,285 576.0,285" class="sc"/>
+<polyline points="584.0,285 660,285" class="sc"/>
+<polyline points="576.0,274 576.0,296" class="sc"/>
+<polyline points="584.0,274 584.0,296" class="sc"/>
+<text x="580.0" y="267" class="sref" text-anchor="middle">C9</text>
+<text x="580.0" y="280" class="sval" text-anchor="middle">10 nF</text>
+<path d="M590 335 L590 403 L654 369 Z" class="sop"/>
+<text x="596" y="359" class="ssign" text-anchor="start">-</text>
+<text x="596" y="389" class="ssign" text-anchor="start">+</text>
+<text x="608" y="373" class="sref" text-anchor="start">U3D</text>
+<text x="596" y="417" class="sval" text-anchor="start"></text>
+<polyline points="570,355 590,355" class="sw"/>
+<circle cx="570" cy="355" r="3.2" class="sdot"/>
+<polyline points="570,355 570,320" class="sw"/>
+<polyline points="570,320 609.5,320 611.6666666666666,314 616.0,326 620.3333333333334,314 624.6666666666666,326 629.0,314 633.3333333333334,326 635.5,320 675,320" class="sc"/>
+<text x="622.5" y="298" class="sref" text-anchor="middle">R9</text>
+<text x="622.5" y="311" class="sval" text-anchor="middle">180 k</text>
+<polyline points="590,383 580,383 580,407" class="sw"/>
+<path d="M573 407 L587 407 L580 416 Z" class="svref"/>
+<text x="590" y="417" class="snet vrefc" text-anchor="start">VREF</text>
+<polyline points="660,285 675,285 675,369" class="sw"/>
+<polyline points="654,369 675,369" class="sw"/>
+<circle cx="675" cy="369" r="3.2" class="sdot"/>
+<circle cx="675" cy="320" r="3.2" class="sdot"/>
+<text x="606" y="460" class="ssmall" text-anchor="middle">1.5 kHz band-pass, Q 8</text>
+<polyline points="420,595 437.0,595 439.1666666666667,589 443.5,601 447.8333333333333,589 452.1666666666667,601 456.5,589 460.8333333333333,601 463.0,595 480,595" class="sc"/>
+<text x="450.0" y="573" class="sref" text-anchor="middle">R10</text>
+<text x="450.0" y="586" class="sval" text-anchor="middle">12 k</text>
+<polyline points="480,595 500,595" class="sw"/>
+<circle cx="500" cy="595" r="3.2" class="sdot"/>
+<polyline points="500,595 500,617.0 494,619.1666666666666 506,623.5 494,627.8333333333334 506,632.1666666666666 494,636.5 506,640.8333333333334 500,643.0 500,665" class="sc"/>
+<text x="489" y="627.0" class="sref" text-anchor="end">R11</text>
+<text x="489" y="640.0" class="sval" text-anchor="end">430 (tune)</text>
+<path d="M493 665 L507 665 L500 674 Z" class="svref"/>
+<text x="510" y="675" class="snet vrefc" text-anchor="start">VREF</text>
+<polyline points="500,595 531.0,595" class="sc"/>
+<polyline points="539.0,595 570,595" class="sc"/>
+<polyline points="531.0,584 531.0,606" class="sc"/>
+<polyline points="539.0,584 539.0,606" class="sc"/>
+<text x="535.0" y="619" class="sref" text-anchor="middle">C12</text>
+<text x="535.0" y="632" class="sval" text-anchor="middle">10 nF</text>
+<polyline points="500,595 500,525" class="sw"/>
+<polyline points="500,525 576.0,525" class="sc"/>
+<polyline points="584.0,525 660,525" class="sc"/>
+<polyline points="576.0,514 576.0,536" class="sc"/>
+<polyline points="584.0,514 584.0,536" class="sc"/>
+<text x="580.0" y="507" class="sref" text-anchor="middle">C11</text>
+<text x="580.0" y="520" class="sval" text-anchor="middle">10 nF</text>
+<path d="M590 575 L590 643 L654 609 Z" class="sop"/>
+<text x="596" y="599" class="ssign" text-anchor="start">-</text>
+<text x="596" y="629" class="ssign" text-anchor="start">+</text>
+<text x="608" y="613" class="sref" text-anchor="start">U2C</text>
+<text x="596" y="657" class="sval" text-anchor="start"></text>
+<polyline points="570,595 590,595" class="sw"/>
+<circle cx="570" cy="595" r="3.2" class="sdot"/>
+<polyline points="570,595 570,560" class="sw"/>
+<polyline points="570,560 609.5,560 611.6666666666666,554 616.0,566 620.3333333333334,554 624.6666666666666,566 629.0,554 633.3333333333334,566 635.5,560 675,560" class="sc"/>
+<text x="622.5" y="538" class="sref" text-anchor="middle">R12</text>
+<text x="622.5" y="551" class="sval" text-anchor="middle">100 k</text>
+<polyline points="590,623 580,623 580,647" class="sw"/>
+<path d="M573 647 L587 647 L580 656 Z" class="svref"/>
+<text x="590" y="657" class="snet vrefc" text-anchor="start">VREF</text>
+<polyline points="660,525 675,525 675,609" class="sw"/>
+<polyline points="654,609 675,609" class="sw"/>
+<circle cx="675" cy="609" r="3.2" class="sdot"/>
+<circle cx="675" cy="560" r="3.2" class="sdot"/>
+<text x="606" y="700" class="ssmall" text-anchor="middle">2.5 kHz band-pass, Q 8</text>
+<text x="680" y="361" class="snet" text-anchor="start">BP15</text>
+<text x="680" y="601" class="snet" text-anchor="start">BP25</text>
+<polyline points="675,369 700,369" class="sw"/>
+<polyline points="700,369 722.0,369 724.1666666666666,363 728.5,375 732.8333333333334,363 737.1666666666666,375 741.5,363 745.8333333333334,375 748.0,369 770,369" class="sc"/>
+<text x="735.0" y="389" class="sref" text-anchor="middle">R13</text>
+<text x="735.0" y="402" class="sval" text-anchor="middle">10 k</text>
+<polyline points="770,369 790,369 790,490" class="sw"/>
+<polyline points="675,609 700,609" class="sw"/>
+<polyline points="700,609 722.0,609 724.1666666666666,603 728.5,615 732.8333333333334,603 737.1666666666666,615 741.5,603 745.8333333333334,615 748.0,609 770,609" class="sc"/>
+<text x="735.0" y="587" class="sref" text-anchor="middle">R14</text>
+<text x="735.0" y="600" class="sval" text-anchor="middle">12 k</text>
+<polyline points="770,609 790,609 790,490" class="sw"/>
+<circle cx="790" cy="490" r="3.2" class="sdot"/>
+<polyline points="790,490 820,490" class="sw"/>
+<text x="752" y="482" class="snet" text-anchor="start">SUM</text>
+<path d="M820 470 L820 538 L884 504 Z" class="sop"/>
+<text x="826" y="494" class="ssign" text-anchor="start">+</text>
+<text x="826" y="524" class="ssign" text-anchor="start">-</text>
+<text x="838" y="508" class="sref" text-anchor="start">U3C</text>
+<text x="826" y="552" class="sval" text-anchor="start"></text>
+<polyline points="884,504 909.0,504" class="sc"/>
+<polyline points="925.0,504 950,504" class="sc"/>
+<path d="M909.0 496 L909.0 512 L925.0 504 Z" class="sfill"/>
+<polyline points="925.0,496 925.0,512" class="sc"/>
+<text x="917.0" y="486" class="sref" text-anchor="middle">D2</text>
+<text x="917.0" y="499" class="sval" text-anchor="middle">1N4006</text>
+<circle cx="970" cy="504" r="3.2" class="sdot"/>
+<polyline points="950,504 1120,504" class="sw"/>
+<polyline points="970,504 970,574 805,574 805,532 820,532" class="sw"/>
+<circle cx="990" cy="504" r="3.2" class="sdot"/>
+<polyline points="990,504 990,533.0" class="sc"/>
+<polyline points="990,541.0 990,570" class="sc"/>
+<polyline points="979,533.0 1001,533.0" class="sc"/>
+<polyline points="979,541.0 1001,541.0" class="sc"/>
+<text x="1005" y="534.0" class="sref" text-anchor="start">C13</text>
+<text x="1005" y="547.0" class="sval" text-anchor="start">0.1 uF</text>
+<polyline points="990,570 990,578" class="sw"/>
+<polyline points="980,578 1000,578" class="sw"/>
+<polyline points="984,582 996,582" class="sw"/>
+<polyline points="988,586 992,586" class="sw"/>
+<circle cx="1060" cy="504" r="3.2" class="sdot"/>
+<polyline points="1060,504 1060,524.0 1054,526.1666666666666 1066,530.5 1054,534.8333333333334 1066,539.1666666666666 1054,543.5 1066,547.8333333333334 1060,550.0 1060,570" class="sc"/>
+<text x="1071" y="534.0" class="sref" text-anchor="start">R15</text>
+<text x="1071" y="547.0" class="sval" text-anchor="start">220 k</text>
+<polyline points="1060,570 1060,578" class="sw"/>
+<polyline points="1050,578 1070,578" class="sw"/>
+<polyline points="1054,582 1066,582" class="sw"/>
+<polyline points="1058,586 1062,586" class="sw"/>
+<text x="974" y="496" class="snet" text-anchor="start">ENV</text>
+<text x="1130" y="508" class="ssmall" text-anchor="start">ENV to J2-1</text>
+<text x="1130" y="522" class="ssmall" text-anchor="start">(Uno32 AD pin)</text>
+<circle cx="1120" cy="504" r="3.2" class="sdot"/>
+<polyline points="1120,504 1120,855" class="sw"/>
+<text x="900" y="604" class="ssmall" text-anchor="middle">peak detector, tau = 22 ms</text>
+<text x="30" y="730" class="ssmall" text-anchor="start">Each filter alone rejects 2 kHz by only 11-14 dB. Added together, their 2 kHz leaks are nearly opposite in phase and mostly cancel:</text>
+<text x="30" y="748" class="ssmall" text-anchor="start">the sum passes 1.5 and 2.5 kHz and is about 17 dB down at 2 kHz. R14 = 12 k (not 10 k) evens out the two leaks so they cancel better.</text>
+<text x="30" y="766" class="ssmall" text-anchor="start">Gain from Q1's emitter to SUM: about 25 at 1.5 kHz, 21 at 2.5 kHz.</text>
+<polyline points="1120,855 200,855 200,951 300,951" class="sw"/>
+<text x="206" y="943" class="snet" text-anchor="start">ENV</text>
+<path d="M300 931 L300 999 L364 965 Z" class="scomp"/>
+<text x="306" y="955" class="ssign" text-anchor="start">-</text>
+<text x="306" y="985" class="ssign" text-anchor="start">+</text>
+<text x="318" y="969" class="sref" text-anchor="start">U3B</text>
+<text x="306" y="1013" class="sval" text-anchor="start">Schmitt</text>
+<polyline points="364,965 520,965" class="sw"/>
+<circle cx="420" cy="965" r="3.2" class="sdot"/>
+<circle cx="480" cy="965" r="3.2" class="sdot"/>
+<polyline points="141,925 159,925" class="sw"/>
+<text x="150" y="919" class="snet v33c" text-anchor="middle">+3V3</text>
+<polyline points="150,925 150,939.0 144,941.1666666666666 156,945.5 144,949.8333333333334 156,954.1666666666666 144,958.5 156,962.8333333333334 150,965.0 150,979" class="sc"/>
+<text x="139" y="949.0" class="sref" text-anchor="end">R16</text>
+<text x="139" y="962.0" class="sval" text-anchor="end">22 k</text>
+<circle cx="150" cy="979" r="3.2" class="sdot"/>
+<polyline points="150,979 150,1001.5 144,1003.6666666666666 156,1008.0 144,1012.3333333333334 156,1016.6666666666666 144,1021.0 156,1025.3333333333333 150,1027.5 150,1050" class="sc"/>
+<text x="139" y="1011.5" class="sref" text-anchor="end">R17</text>
+<text x="139" y="1024.5" class="sval" text-anchor="end">33 k</text>
+<polyline points="150,1050 150,1058" class="sw"/>
+<polyline points="140,1058 160,1058" class="sw"/>
+<polyline points="144,1062 156,1062" class="sw"/>
+<polyline points="148,1066 152,1066" class="sw"/>
+<polyline points="150,979 300,979" class="sw"/>
+<circle cx="260" cy="979" r="3.2" class="sdot"/>
+<text x="158" y="973" class="snet" text-anchor="start">CMP+</text>
+<polyline points="260,979 260,1035 300,1035" class="sw"/>
+<polyline points="300,1035 337.0,1035 339.1666666666667,1029 343.5,1041 347.8333333333333,1029 352.1666666666667,1041 356.5,1029 360.8333333333333,1041 363.0,1035 400,1035" class="sc"/>
+<text x="350.0" y="1055" class="sref" text-anchor="middle">R19</text>
+<text x="350.0" y="1068" class="sval" text-anchor="middle">220 k</text>
+<polyline points="400,1035 420,1035 420,965" class="sw"/>
+<text x="430" y="955" class="snet" text-anchor="start">DOUT</text>
+<polyline points="471,883 489,883" class="sw"/>
+<text x="480" y="877" class="snet v33c" text-anchor="middle">+3V3</text>
+<polyline points="480,883 480,888.0 474,890.1666666666666 486,894.5 474,898.8333333333334 486,903.1666666666666 474,907.5 486,911.8333333333334 480,914.0 480,919" class="sc"/>
+<text x="469" y="898.0" class="sref" text-anchor="end">R20</text>
+<text x="469" y="911.0" class="sval" text-anchor="end">330</text>
+<polyline points="480,919 480,934.0" class="sc"/>
+<polyline points="480,950.0 480,965" class="sc"/>
+<path d="M472 934.0 L488 934.0 L480 950.0 Z" class="sfill"/>
+<polyline points="472,950.0 488,950.0" class="sc"/>
+<path d="M491 938.0 l8 -5 m-4 0 l4 0 l0 4" class="sc"/>
+<path d="M491 945.0 l8 -5 m-4 0 l4 0 l0 4" class="sc"/>
+<text x="494" y="939.0" class="sref" text-anchor="start">LED1</text>
+<text x="494" y="952.0" class="sval" text-anchor="start">on = banner</text>
+<text x="530" y="969" class="ssmall" text-anchor="start">DOUT to J2-2, Uno32 digital pin</text>
+<text x="530" y="985" class="ssmall" text-anchor="start">LOW = banner seen, LED on</text>
+<text x="530" y="1001" class="ssmall" text-anchor="start">HIGH = no banner, LED off</text>
+<text x="530" y="1027" class="ssmall" text-anchor="start">J2-3 = GND to the Uno32</text>
+<text x="860" y="905" class="ssmall" text-anchor="start">ENV rises past 2.05 V: output goes LOW</text>
+<text x="860" y="923" class="ssmall" text-anchor="start">ENV falls below 1.87 V: output goes HIGH</text>
+<text x="860" y="941" class="ssmall" text-anchor="start">R16/R17 set the trip point (1.98 V) and,</text>
+<text x="860" y="959" class="ssmall" text-anchor="start">with R19, a 0.19 V hysteresis gap.</text>
+<text x="860" y="977" class="ssmall" text-anchor="start">Pick R16 on the bench from real ENV readings.</text>
+<text x="860" y="995" class="ssmall" text-anchor="start">Nothing to adjust once the robot runs.</text></svg>
