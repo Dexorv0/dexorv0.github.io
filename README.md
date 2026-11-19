@@ -1,5 +1,7 @@
 # The Engineering Gazette: Corentin Lelion Ferlet's website
 
+**Visit the site: [dexorv0.github.io](https://dexorv0.github.io)**
+
 A newspaper-style personal website built with [Astro](https://astro.build). Every project, job and school is a small text file, so you can add or change content without touching the design.
 
 ## Run it on your computer
