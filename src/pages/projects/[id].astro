@@ -389,6 +389,19 @@ const { Content } = await render(project);
     margin: 0 auto;
     cursor: zoom-in;
   }
+  /* videos (e.g. a vertical phone clip) keep their own shape, centred like a photo */
+  .body :global(.fig video) {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: min(80vh, 820px);
+    margin: 0 auto;
+    background: var(--ink);
+  }
+  .body :global(.fig-video figcaption) {
+    text-align: center;
+  }
   .body :global(.plate) {
     display: grid;
     gap: 1rem;

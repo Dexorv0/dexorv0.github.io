@@ -9,4 +9,4 @@ summary: "I run the main desk of a martial arts gym, handling the daily administ
 skills: ["Administration", "Customer service", "Membership website"]
 ---
 
-A part-time job alongside my studies. It is not engineering work, but it helps me save and invest on the side, and I get to see how a small business runs from the inside.
+A part-time job alongside my studies. It is not engineering work, but it helps me save, and I get to see how a small business runs from the inside.

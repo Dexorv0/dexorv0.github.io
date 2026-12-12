@@ -41,6 +41,16 @@ The airframe is a composite. Layers of **fiberglass and carbon fiber** are wette
 
 On launch days the work moves outdoors. I help prepare the launch site, set up and aim the **telemetry antennas** that track the rocket, prepare the **ejection charges** that deploy the parachutes, integrate the avionics, and recover the rocket after the flight. The full-scale rocket flies on an **AeroTech M2500T** motor.
 
+Before the competition, we flew a sub-scale version of the rocket to test the design:
+
+<figure class="fig fig-video reveal">
+  <video controls playsinline preload="metadata" width="720" height="1280" poster="/media/rocket/subscale-launch-poster.jpg" aria-label="Video: liftoff of the sub-scale test rocket">
+    <source src="/media/rocket/subscale-launch.mp4" type="video/mp4" />
+    Your browser cannot play this video. <a href="/media/rocket/subscale-launch.mp4">Download it (MP4, 3.6 MB)</a>.
+  </video>
+  <figcaption><span class="fig-num">Video</span> Liftoff of our sub-scale test rocket. Turn the sound on.</figcaption>
+</figure>
+
 ![Aiming a hand-built Yagi telemetry antenna at the launch site.](../../assets/rocket/telemetry-antenna.jpg) ![Setting the rocket on the launch pad.](../../assets/rocket/pad-setup.jpg) ![The reloadable motor kit before assembly.](../../assets/rocket/motor-kit.jpg)
 
 ![The team’s base camp on launch day.](../../assets/rocket/launch-site.jpg)

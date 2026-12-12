@@ -18,6 +18,6 @@ featured: false
 
 At a busy gas station, knowing how much fuel is left in each underground tank is often still a manual job, and a contaminated delivery can go unnoticed until it reaches a customer’s engine.
 
-For gas station clients of Groupe SNEDAI, the company supplied and installed sensors in the tanks, including air-quality sensors that help catch the conditions behind fuel contamination. My part was the software: a **desktop application** that reads the sensors, shows the fuel level in each tank, and keeps track of inventory over time.
+For gas station clients of Groupe SNEDAI, the company supplied and installed sensors in the tanks, including air-quality sensors that detect gases that should not be in the tank. My part was the software: a **desktop application** that reads the sensors, shows the fuel level in each tank, and keeps track of inventory over time.
 
 It was a small project, but a complete one: understanding what the station staff needed, connecting the app to the sensors, and delivering a tool that people without a technical background could use every day.

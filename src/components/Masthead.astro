@@ -33,7 +33,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
         <>
           <div class="ear-row">
             <span>{site.volume} · {site.issue}</span>
-            <span class="date">{today}</span>
+            <span class="date" data-today>{today}</span>
             <span>{site.city}</span>
           </div>
           <hr class="rule" />
@@ -52,7 +52,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
             <span class="paper-name small">{site.paper}</span>
             <span class="nameplate-sm">{site.name}</span>
           </a>
-          <span class="label date-sm">{today}</span>
+          <span class="label date-sm" data-today>{today}</span>
         </div>
       )
     }
@@ -72,6 +72,12 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     <hr class="rule" />
   </div>
 </header>
+
+<script>
+  // The site is built once, so the date above is the build date. Show the visitor's date instead.
+  const now = new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+  document.querySelectorAll('[data-today]').forEach((el) => (el.textContent = now));
+</script>
 
 <style>
   .masthead {

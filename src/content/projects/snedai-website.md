@@ -1,7 +1,7 @@
 ---
 title: "Rebuilding the Website of an Ivorian Tech Group"
 kicker: "Web Platform"
-dek: "During my consulting internship in Abidjan, I redesigned and rebuilt the Snedai Technologies corporate website, from a blank page to a modern React and TypeScript platform."
+dek: "During my IT consulting job in Abidjan, I redesigned and rebuilt the Snedai Technologies corporate website, from a blank page to a modern React and TypeScript platform."
 summary: "Full redesign and rebuild of the Snedai Technologies corporate site in Next.js, React and TypeScript: animated home page, project and team pages generated from data, news, and a contact form, with content served from a Strapi CMS."
 status: "Complete"
 period: "May 2025 – Aug 2025"
@@ -19,7 +19,7 @@ livePreview:
 featured: false
 ---
 
-Snedai Technologies works on some of Côte d’Ivoire’s most visible digital systems, including passports, visas and national health insurance cards. Its website did not show it. During my 2025 consulting internship with Groupe SNEDAI, I was asked to fix that, and I chose to start over from a blank page.
+Snedai Technologies works on some of Côte d’Ivoire’s most visible digital systems, including passports, visas and national health insurance cards. Its website did not show it. During my 2025 job as an IT consultant for Groupe SNEDAI, I was asked to fix that, and I chose to start over from a blank page.
 
 ## What I built
 
