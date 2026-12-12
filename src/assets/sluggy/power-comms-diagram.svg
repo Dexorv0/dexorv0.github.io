@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 770" width="1200" height="770" role="img" aria-label="Power and communication diagram of the Gloria Lite robot">
+  <title>Gloria Lite: power and communication</title>
+  <defs>
+    <marker id="sig" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#2f5f9e"/>
+    </marker>
+  </defs>
+  <style>
+    .bg { fill: #fbfaf6; }
+    .box { fill: #ffffff; stroke: #1b1915; stroke-width: 1.5; }
+    .mcu { fill: #f3eee3; stroke: #1b1915; stroke-width: 2.5; }
+    .pd { fill: #fbeeee; stroke: #1b1915; stroke-width: 1.5; }
+    .t { font: 600 15px 'IBM Plex Sans', 'Segoe UI', Arial, sans-serif; fill: #1b1915; }
+    .tl { font: 700 19px 'IBM Plex Sans', 'Segoe UI', Arial, sans-serif; fill: #1b1915; }
+    .s { font: 12px 'IBM Plex Sans', 'Segoe UI', Arial, sans-serif; fill: #6d6558; }
+    .pin { font: 600 11.5px 'IBM Plex Mono', Consolas, monospace; fill: #2f5f9e; }
+    .pw { font: 600 11.5px 'IBM Plex Mono', Consolas, monospace; fill: #c0392b; }
+    .p5 { font: 600 11.5px 'IBM Plex Mono', Consolas, monospace; fill: #c26a12; }
+    .vbat { fill: none; stroke: #c0392b; stroke-width: 4; stroke-linejoin: round; }
+    .v5 { fill: none; stroke: #d9822b; stroke-width: 3; stroke-linejoin: round; }
+    .sg { fill: none; stroke: #2f5f9e; stroke-width: 1.6; marker-end: url(#sig); }
+  </style>
+
+  <rect class="bg" x="0" y="0" width="1200" height="770"/>
+
+  <!-- ===== legend ===== -->
+  <g transform="translate(900 30)">
+    <line class="vbat" x1="0" y1="10" x2="40" y2="10"/><text class="s" x="50" y="14">battery power, about 10 V</text>
+    <line class="v5" x1="0" y1="36" x2="40" y2="36"/><text class="s" x="50" y="40">regulated 5 V</text>
+    <line class="sg" x1="0" y1="62" x2="40" y2="62"/><text class="s" x="50" y="66">signal, with its Uno32 I/O pin</text>
+  </g>
+
+  <!-- ===== battery and power distribution ===== -->
+  <rect class="box" x="56" y="30" width="214" height="80" rx="6"/>
+  <text class="t" x="72" y="62">Battery</text>
+  <text class="s" x="72" y="84">3-cell LiFePO4, about 10 V</text>
+
+  <line class="vbat" x1="270" y1="70" x2="380" y2="70"/>
+
+  <rect class="pd" x="380" y="30" width="440" height="80" rx="6"/>
+  <line x1="600" y1="56" x2="600" y2="110" stroke="#1b1915" stroke-width="1"/>
+  <text class="t" x="600" y="48" text-anchor="middle">I/O board power distribution</text>
+  <text class="s" x="490" y="80" text-anchor="middle">Half A · 3 A fuse</text>
+  <text class="s" x="490" y="98" text-anchor="middle">drive + sensing</text>
+  <text class="s" x="710" y="80" text-anchor="middle">Half B · 3 A fuse</text>
+  <text class="s" x="710" y="98" text-anchor="middle">flywheel + servo</text>
+
+  <!-- logic supply to the Uno32 -->
+  <line class="vbat" x1="600" y1="110" x2="600" y2="180" stroke-width="2.5"/>
+  <text class="pw" x="610" y="150">J1 regulator</text>
+
+  <!-- ===== Half A bus (left edge) ===== -->
+  <polyline class="vbat" points="490,110 490,140 20,140 20,705 470,705"/>
+  <text class="pw" x="28" y="160">Half A</text>
+  <line class="vbat" x1="20" y1="210" x2="56" y2="210"/>
+  <line class="vbat" x1="20" y1="290" x2="56" y2="290"/>
+  <line class="vbat" x1="20" y1="378" x2="56" y2="378"/>
+
+  <!-- ===== sensing (left column) ===== -->
+  <rect class="box" x="56" y="180" width="250" height="60" rx="6"/>
+  <text class="t" x="72" y="205">Beacon detector</text>
+  <text class="s" x="72" y="225">2 kHz IR · own 3.3 V regulator</text>
+
+  <rect class="box" x="56" y="260" width="250" height="60" rx="6"/>
+  <text class="t" x="72" y="285">Track wire detector</text>
+  <text class="s" x="72" y="305">25 kHz coil · own 3.3 V regulator</text>
+
+  <rect class="box" x="56" y="360" width="250" height="60" rx="6"/>
+  <text class="t" x="72" y="385">5 V logic board</text>
+  <text class="s" x="72" y="405">LM7805 · 10 kΩ bump pull-ups</text>
+
+  <!-- 5 V from the logic board -->
+  <polyline class="v5" points="56,408 36,408 36,615 56,615"/>
+  <line class="v5" x1="36" y1="475" x2="56" y2="475"/>
+  <line class="v5" x1="36" y1="545" x2="56" y2="545"/>
+  <text class="p5" x="40" y="440" transform="rotate(-90 40 440)">5 V</text>
+
+  <rect class="box" x="56" y="450" width="250" height="50" rx="6"/>
+  <text class="t" x="72" y="472">Tape sensors × 4</text>
+  <text class="s" x="72" y="490">IR, under the robot</text>
+
+  <rect class="box" x="56" y="520" width="250" height="50" rx="6"/>
+  <text class="t" x="72" y="542">Banner sensor</text>
+  <text class="s" x="72" y="560">reflective IR, at banner height</text>
+
+  <rect class="box" x="56" y="590" width="250" height="50" rx="6"/>
+  <text class="t" x="72" y="612">Bump switches × 4</text>
+  <text class="s" x="72" y="630">front and back bumpers</text>
+
+  <!-- sensor signals into the Uno32 -->
+  <line class="sg" x1="306" y1="210" x2="468" y2="210"/>
+  <text class="pin" x="316" y="203">DOUT → V-7</text>
+  <line class="sg" x1="306" y1="290" x2="468" y2="290"/>
+  <text class="pin" x="316" y="283">DOUT → V-5 · ENV → V-6</text>
+  <line class="sg" x1="306" y1="475" x2="468" y2="475"/>
+  <text class="pin" x="316" y="468">front 2 → W-7, W-8</text>
+  <line class="sg" x1="306" y1="545" x2="468" y2="545"/>
+  <text class="pin" x="316" y="538">→ V-8</text>
+  <line class="sg" x1="306" y1="615" x2="468" y2="615"/>
+  <text class="pin" x="316" y="608">front 2 → X-06, X-08</text>
+
+  <!-- ===== the controller ===== -->
+  <rect class="mcu" x="470" y="180" width="260" height="450" rx="8"/>
+  <text class="tl" x="600" y="225" text-anchor="middle">Uno32 (PIC32)</text>
+  <text class="s" x="600" y="247" text-anchor="middle">on the course I/O board</text>
+  <line x1="500" y1="270" x2="700" y2="270" stroke="#cbc1ad" stroke-width="1"/>
+  <text class="s" x="600" y="300" text-anchor="middle">State machine in C,</text>
+  <text class="s" x="600" y="318" text-anchor="middle">checks every event each 10 ms</text>
+  <text class="s" x="600" y="360" text-anchor="middle">Reads the battery voltage</text>
+  <text class="s" x="600" y="378" text-anchor="middle">on the board’s divider (ADC)</text>
+  <text class="s" x="600" y="396" text-anchor="middle">to keep the flywheel speed</text>
+  <text class="s" x="600" y="414" text-anchor="middle">steady as the battery drains</text>
+  <text class="s" x="600" y="456" text-anchor="middle">Inputs on the left,</text>
+  <text class="s" x="600" y="474" text-anchor="middle">outputs on the right and below</text>
+
+  <!-- ===== drive (bottom) ===== -->
+  <rect class="box" x="470" y="670" width="260" height="70" rx="6"/>
+  <text class="t" x="486" y="698">L298N H-bridge #1</text>
+  <text class="s" x="486" y="718">drive motors</text>
+  <line class="sg" x1="600" y1="630" x2="600" y2="668"/>
+  <text class="pin" x="610" y="645">PWM Z-06, Y-12</text>
+  <text class="pin" x="610" y="660">DIR Z-03, Z-04, Z-05, Z-07</text>
+  <text class="pw" x="330" y="698">Half A</text>
+
+  <line class="vbat" x1="730" y1="705" x2="800" y2="705"/>
+  <rect class="box" x="800" y="670" width="270" height="70" rx="6"/>
+  <text class="t" x="816" y="698">Drive motors × 2</text>
+  <text class="s" x="816" y="718">GA37RG gearmotors, rollerblade wheels</text>
+
+  <!-- ===== Half B bus (right edge) ===== -->
+  <polyline class="vbat" points="710,110 710,140 1180,140 1180,410 1150,410"/>
+  <line class="vbat" x1="1180" y1="210" x2="1150" y2="210"/>
+  <text class="pw" x="1118" y="160">Half B</text>
+
+  <rect class="box" x="900" y="180" width="250" height="60" rx="6"/>
+  <text class="t" x="916" y="205">L298N H-bridge #2</text>
+  <text class="s" x="916" y="225">flywheel</text>
+  <line class="sg" x1="730" y1="210" x2="898" y2="210"/>
+  <text class="pin" x="740" y="203">PWM Y-10</text>
+  <text class="pin" x="740" y="228">DIR V-3, V-4</text>
+
+  <line class="vbat" x1="1025" y1="240" x2="1025" y2="270"/>
+  <rect class="box" x="900" y="270" width="250" height="60" rx="6"/>
+  <text class="t" x="916" y="295">Flywheel shooter</text>
+  <text class="s" x="916" y="315">fires out of the right side</text>
+
+  <rect class="box" x="900" y="380" width="250" height="60" rx="6"/>
+  <text class="t" x="916" y="405">5 V servo regulator</text>
+  <text class="s" x="916" y="425">LM7805</text>
+
+  <line class="v5" x1="1025" y1="440" x2="1025" y2="470"/>
+  <rect class="box" x="900" y="470" width="250" height="60" rx="6"/>
+  <text class="t" x="916" y="495">Gate servo (MG90S)</text>
+  <text class="s" x="916" y="515">lets one ball into the flywheel</text>
+  <line class="sg" x1="730" y1="500" x2="898" y2="500"/>
+  <text class="pin" x="740" y="493">pulse X-03</text>
+</svg>

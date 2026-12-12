@@ -128,6 +128,17 @@ const { Content } = await render(project);
     });
   fit();
   addEventListener('resize', fit);
+
+  // A lone figure is often narrower than its row (a tall photo, a video): keep its caption
+  // exactly as wide as the picture, so "Fig. N" starts under the picture's left edge.
+  const ro = new ResizeObserver((entries) => {
+    for (const { target } of entries) {
+      const cap = target.closest('figure')?.querySelector('figcaption');
+      const w = (target as HTMLElement).offsetWidth;
+      if (cap && w) cap.style.maxWidth = `${w}px`;
+    }
+  });
+  document.querySelectorAll('.cover img, .body > .fig > img, .body > .fig > video').forEach((m) => ro.observe(m));
 </script>
 
 <style>
@@ -235,8 +246,10 @@ const { Content } = await render(project);
     margin: 0 auto;
     cursor: zoom-in;
   }
-  .cover figcaption {
-    text-align: center;
+  /* captions sit under the picture, as wide as it (width set by the script below) */
+  .cover figcaption,
+  .body :global(> .fig > figcaption) {
+    margin-inline: auto;
   }
 
   /* ---- fact band ---- */
@@ -399,8 +412,11 @@ const { Content } = await render(project);
     margin: 0 auto;
     background: var(--ink);
   }
-  .body :global(.fig-video figcaption) {
-    text-align: center;
+  /* CAD renders in a plate: show the whole model on white, never cropped */
+  .body :global(.plate .fig img[src*='cad']) {
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    background: #fff;
   }
   .body :global(.plate) {
     display: grid;
